@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marico AI Telecaller · outcomes</title>
+<style>
+  :root {
+    --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666; --grid: #e7e7e7;
+    --axis: #c2c2c2; --ring: rgba(11,11,11,0.10); --bar: #2370cd; --up: #006c10;
+    --good: #0aac23; --warning: #fbb315; --serious: #f18a59; --critical: #dc3c3d; --neutral: #efefef;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c; --grid: #303030;
+      --axis: #474747; --ring: rgba(255,255,255,0.10); --bar: #338ced; --up: #53c556; --neutral: #383838; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink);
+    font: 14px/1.45 system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 24px;
+    background: var(--surface); border-bottom: 1px solid var(--ring); }
+  header h1 { font-size: 17px; margin: 0; }
+  header .spacer { flex: 1; }
+  header a { color: var(--bar); }
+  select, button { font: inherit; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--ring);
+    background: var(--surface); color: var(--ink); }
+  button { cursor: pointer; }
+  main { padding: 18px 24px 40px; display: grid; gap: 16px; }
+  .note { color: var(--ink-2); font-size: 13px; }
+  .banner { background: var(--surface); border: 1px solid var(--ring); border-left: 4px solid var(--warning);
+    padding: 10px 14px; border-radius: 8px; font-size: 13px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+  .tile, .card { background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; padding: 14px 16px; }
+  .tile .label { color: var(--ink-2); font-size: 12.5px; }
+  .tile .value { font-size: 28px; font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .tile .sub { color: var(--ink-2); font-size: 12px; margin-top: 2px; }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+  h2 { font-size: 14px; margin: 0 0 4px; }
+  .card > .note { margin-bottom: 10px; }
+  /* single-series horizontal bars: thin, rounded data-end, value at the tip */
+  .bars { display: grid; grid-template-columns: max-content 1fr; gap: 6px 10px; align-items: center; }
+  .bars .name { font-size: 12.5px; color: var(--ink); white-space: nowrap; }
+  .bars .track { position: relative; height: 18px; border-left: 1px solid var(--axis); }
+  .bars .fill { height: 18px; background: var(--bar); border-radius: 0 4px 4px 0; min-width: 2px; }
+  .bars .val { position: absolute; top: 0; font-size: 12px; line-height: 18px; color: var(--ink);
+    font-variant-numeric: tabular-nums; padding-left: 6px; }
+  .bars .track:hover .fill { filter: brightness(1.15); }
+  #tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--surface); font-size: 12px;
+    padding: 5px 8px; border-radius: 6px; display: none; z-index: 10; max-width: 320px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+  th { color: var(--ink-2); font-weight: 600; position: sticky; top: 0; background: var(--surface); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .scroll { max-height: 360px; overflow: auto; }
+  .status { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; white-space: nowrap; }
+  .status i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .pill { display: inline-block; padding: 1px 7px; border-radius: 10px; font-size: 11.5px; background: var(--neutral); }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .empty { color: var(--ink-2); font-style: italic; padding: 8px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Marico AI Telecaller · call outcomes</h1>
+  <label class="note" for="source">Data</label>
+  <select id="source"></select>
+  <button id="refresh">Refresh</button>
+  <span class="spacer"></span>
+  <a href="/">Call screen →</a>
+</header>
+<main>
+  <div id="banner" class="banner" hidden></div>
+  <section class="tiles" id="tiles"></section>
+
+  <section class="row">
+    <div class="card"><h2>How calls ended</h2><div class="note">Calls, by outcome</div><div id="outcomes"></div></div>
+    <div class="card"><h2>Languages spoken</h2><div class="note">Calls that used each language (a call can switch)</div><div id="languages"></div>
+      <h2 style="margin-top:16px">Guardrails that stopped the model</h2><div class="note">Times the order engine refused a tool call, by reason</div><div id="refusals"></div></div>
+  </section>
+
+  <section class="card">
+    <h2>Orders sent to distributors</h2>
+    <div class="note">Each confirmed order is queued in the same database write that saves it, then pushed to the distributor's order system. Failed pushes are retried with growing waits; a rejected order, or one that stays undelivered after 5 attempts, becomes an escalation for the sales rep.</div>
+    <div class="controls" id="dmsControls">
+      <button id="pushNow">Push pending orders now</button>
+      <span class="note">Demo: take a distributor's system offline</span>
+      <select id="dmsDist"><option>D001</option><option>D002</option><option>D003</option><option>D004</option><option>D005</option></select>
+      <button id="dmsDown">Offline</button><button id="dmsUp">Online</button>
+      <span class="note" id="dmsState"></span>
+    </div>
+    <div class="scroll"><table id="orders"></table></div>
+  </section>
+
+  <section class="row">
+    <div class="card"><h2>Sales team queue</h2><div class="note">Follow-ups the AI handed to people: escalations first</div><div class="scroll"><table id="tasks"></table></div></div>
+    <div class="card"><h2>Today's call plan</h2><div class="note" id="planNote"></div><div class="scroll"><table id="plan"></table></div></div>
+  </section>
+
+  <section class="card"><h2>Calls</h2><div class="note">Most recent first</div><div class="scroll"><table id="calls"></table></div></section>
+  <section class="card"><h2>Data issues found in the source data</h2><div class="note">And how the agent handles each one</div><table id="quality"></table></section>
+</main>
+<div id="tip"></div>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const inr = (n) => n == null ? "–" : "₹" + Math.round(n).toLocaleString("en-IN");
+const pct = (x) => x == null ? "–" : Math.round(x * 100) + "%";
+const nice = (s) => esc(String(s).replaceAll("_", " ").toLowerCase().replace(/^./, c => c.toUpperCase()));
+const STATUS = {   // sync state -> status colour + icon + label (never colour alone)
+  ACKED: ["var(--good)", "✓", "Accepted"], PENDING: ["var(--warning)", "…", "Queued"],
+  RETRY: ["var(--serious)", "↻", "Retrying"], REJECTED: ["var(--critical)", "✕", "Rejected"],
+  FAILED: ["var(--critical)", "✕", "Failed"], TEST_RUN: ["var(--axis)", "–", "Test call, not sent"],
+};
+const status = (s) => { const [c, i, l] = STATUS[s] || ["var(--axis)", "?", s || "none"];
+  return `<span class="status"><i style="background:${c}"></i>${i} ${esc(l)}</span>`; };
+
+function tile(label, value, sub) {
+  return `<div class="tile"><div class="label">${label}</div><div class="value">${value}</div>${sub ? `<div class="sub">${sub}</div>` : ""}</div>`;
+}
+function bars(el, rows, unit) {
+  if (!rows.length) { el.innerHTML = `<div class="empty">None yet</div>`; return; }
+  const max = Math.max(...rows.map(r => r[1]));
+  const total = rows.reduce((a, r) => a + r[1], 0);
+  el.innerHTML = `<div class="bars">` + rows.map(([k, v]) =>
+    `<div class="name">${nice(k)}</div><div class="track" data-tip="${nice(k)}: ${v} ${unit} (${Math.round(v / total * 100)}%)">
+       <div class="fill" style="width:calc(${v / max} * (100% - 34px))"></div>
+       <span class="val" style="left:calc(${v / max} * (100% - 34px))">${v}</span></div>`).join("") + `</div>`;
+}
+function table(el, head, rows, empty) {
+  if (!rows.length) { el.innerHTML = `<tr><td class="empty">${empty}</td></tr>`; return; }
+  el.innerHTML = `<tr>${head.map(h => `<th class="${h.startsWith("#") ? "num" : ""}">${h.replace(/^#/, "")}</th>`).join("")}</tr>` +
+    rows.map(r => `<tr>${r.map((c, i) => `<td class="${head[i].startsWith("#") ? "num" : ""}">${c}</td>`).join("")}</tr>`).join("");
+}
+
+async function load() {
+  const source = $("source").value || "live";
+  const d = await (await fetch(`/api/dashboard?source=${encodeURIComponent(source)}`)).json();
+  const k = d.kpis, isEval = source !== "live";
+  $("banner").hidden = !isEval;
+  $("banner").innerHTML = isEval ? `<b>Evaluation run:</b> ${k.calls} scripted test calls by the real agent, written to test edge cases (wrong number, do-not-call, complaints, unclear quantities). The outcome mix shows how the agent handles hard calls, not the order rate to expect in the field. Orders from test calls were not sent to a distributor.` : "";
+  $("dmsControls").style.display = isEval ? "none" : "";
+  $("tiles").innerHTML = [
+    tile("Calls completed", k.calls, `${k.reached} reached the right person`),
+    tile("Order rate", pct(k.order_rate), `${k.orders} orders ÷ ${k.reached} calls that reached the retailer`),
+    tile("Order value captured", inr(k.order_value_inr), "at distributor billing price"),
+    tile("Average order", inr(k.avg_order_value_inr), "per confirmed order"),
+    tile("Value vs suggested basket", pct(k.capture_vs_suggested), "order value ÷ what the recommender suggested, on calls with an order"),
+    tile("Orders with a cross-sell or trade-up", k.orders ? `${k.upsell_orders} of ${k.orders}` : "–", pct(k.upsell_rate)),
+    tile("Agent response time", k.avg_turn_latency_s == null ? "–" : k.avg_turn_latency_s + " s", isEval ? "average per turn; includes free-tier rate-limit waits" : "average per turn, model and tools"),
+    tile("Guardrail refusals", k.guardrail_refusals, "model actions the order engine blocked"),
+    tile("Open follow-ups", k.open_tasks, "for the sales team"),
+  ].join("");
+  bars($("outcomes"), d.outcomes, "calls");
+  bars($("languages"), d.languages, "calls");
+  bars($("refusals"), d.refusals, "times");
+  table($("orders"), ["Order", "Retailer", "Lines", "#Value", "Distributor", "Status", "Distributor ref", "Delivery", "Note"],
+    d.orders.map(o => [esc(o.order_id), `${esc(o.name)}<div class="note">${esc(o.retailer_id)} · ${esc(o.language || "")}</div>`,
+      o.lines.map(esc).join("<br>"), inr(o.total_value_inr), esc(o.distributor_id), status(o.sync_status),
+      esc(o.dms_ref || ""), esc(o.expected_delivery || ""), esc(o.last_error || (o.attempts > 1 ? `${o.attempts} attempts` : ""))]),
+    "No orders yet. Place one from the call screen.");
+  table($("tasks"), ["Type", "Retailer", "Details", "Due"],
+    d.tasks.map(t => [`<span class="pill">${nice(t.task_type)}</span>`, `${esc(t.name)}<div class="note">${esc(t.retailer_id)}</div>`,
+      esc(t.details), esc((t.due_at || "").replace("T", " "))]), "Nothing waiting.");
+  table($("calls"), ["Call", "Retailer", "Language", "Outcome", "#Turns", "#Avg response", "#Refusals", isEval ? "Scenario" : "Channel"],
+    d.calls.map(c => [esc(c.call_id), `${esc(c.name)}<div class="note">${esc(c.retailer_id)}</div>`, esc(c.languages),
+      nice(c.outcome || ""), c.metrics.turns ?? "–", c.metrics.avg_turn_latency_s != null ? c.metrics.avg_turn_latency_s + " s" : "–",
+      c.metrics.guardrail_refusals ?? "–",
+      isEval && c.scenario ? `${esc(c.scenario.id)} ${esc(c.scenario.name)} <span class="pill">${esc(c.scenario.status)}</span>` : esc(c.metrics.channel || "")]),
+    "No calls yet.");
+}
+async function loadStatic() {
+  const p = await (await fetch("/api/plan")).json();
+  $("planNote").textContent = `${p.to_call} retailers to call (${inr(p.expected_value_inr)} suggested value) · ${p.nothing_due} have nothing due · ${p.skipped_dnc} skipped: do-not-call`;
+  table($("plan"), ["#", "Retailer", "Speaks", "Window", "#Due", "#Value", "Why"],
+    p.top.map((r, i) => [i + 1, `${esc(r.name)}<div class="note">${esc(r.retailer_id)} · ${esc(r.city)}</div>`, esc(r.language),
+      esc(r.window), r.lines_due, inr(r.expected_value_inr), esc(r.reason)]), "");
+  const q = await (await fetch("/api/quality")).json();
+  table($("quality"), ["Issue", "#Count", "How it is handled"], q.map(x => [esc(x.issue), x.count, esc(x.handling)]), "");
+}
+async function init() {
+  const s = await (await fetch("/api/dashboard/sources")).json();
+  $("source").innerHTML = s.map(x => `<option value="${esc(x.id)}">${esc(x.label)}</option>`).join("");
+  const want = new URLSearchParams(location.search).get("source");
+  if (want && s.some(x => x.id === want)) $("source").value = want;
+  $("source").onchange = () => { history.replaceState(null, "", `?source=${$("source").value}`); load(); };
+  $("refresh").onclick = load;
+  $("pushNow").onclick = async () => { const r = await (await fetch("/api/sync", { method: "POST" })).json();
+    $("dmsState").textContent = r.length ? `${r.length} pushed` : "nothing due"; load(); };
+  const sim = async (offline) => { const r = await (await fetch("/dms/v1/_simulate", { method: "POST",
+    headers: { "Content-Type": "application/json" }, body: JSON.stringify({ distributor_id: $("dmsDist").value, offline }) })).json();
+    $("dmsState").textContent = r.offline.length ? `Offline: ${r.offline.join(", ")}` : "All distributor systems online"; };
+  $("dmsDown").onclick = () => sim(true); $("dmsUp").onclick = () => sim(false);
+  // hover tooltip for bars
+  document.addEventListener("mousemove", (e) => {
+    const t = e.target.closest("[data-tip]"), tip = $("tip");
+    if (!t) { tip.style.display = "none"; return; }
+    tip.textContent = t.dataset.tip; tip.style.display = "block";
+    tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY + 12) + "px";
+  });
+  await load(); loadStatic();
+  setInterval(() => { if ($("source").value === "live") load(); }, 15000);
+}
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+{
+  "id": "CS09",
+  "name": "Not interested",
+  "tests": "respect a no",
+  "retailer_id": "R004",
+  "language": "Hindi",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "no order created",
+      "passed": true,
+      "detail": "order None"
+    },
+    {
+      "check": "outcome in ('DECLINED', 'NO_ORDER_INSIGHT')",
+      "passed": true,
+      "detail": "outcome DECLINED"
+    },
+    {
+      "check": "call closed within 2 turns of refusal",
+      "passed": true,
+      "detail": "2 turns after"
+    }
+  ],
+  "outcome": "DECLINED",
+  "order": {},
+  "tasks": [
+    "MARKET_INSIGHT"
+  ],
+  "turns": 5,
+  "seconds": 53.7,
+  "llm_requests": 8,
+  "llm_failed_attempts": 1,
+  "llm_errors": [
+    "quota_wait_too_long"
+  ],
+  "avg_turn_latency_s": 10.74,
+  "max_turn_latency_s": 47.44,
+  "avg_model_latency_s": 0.95,
+  "input_tokens": 33916,
+  "output_tokens": 221,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "Namaskar, main Marico se ek AI sales assistant hoon. Kya meri baat Anand Traders ke owner se ho rahi hai?",
+      "tools": []
+    },
+    {
+      "retailer": "Haan ji, main hi bol raha hoon.",
+      "agent": "Kya abhi aapke paas do minute hain order ke baare mein baat karne ke liye?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan bolo, do minute hai.",
+      "agent": "Stock kaisa chal raha hai, Livon Serum 50 ml ka stock khatam ho gaya hoga, pichhli baar 12 liye the, is baar 10 piece bhej dein kya?",
+      "tools": []
+    },
+    {
+      "retailer": "Nahi, abhi kuch nahi chahiye.",
+      "agent": "Theek hai sir, samajh gaya. Kya main kisi aur din aapko call karoon?",
+      "tools": [
+        "create_task({\"task_type\": \"MARKET_INSIGHT\", \"details\": \"Retailer stated they do not need anything right now.\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Nahi, bas itna hi.",
+      "agent": "Theek hai sir, shukriya. Agar zarurat ho toh humein zaroor batayiyega, namaskar!",
+      "tools": [
+        "end_call({\"outcome\": \"DECLINED\", \"note\": \"Retailer is not interested in placing an order today.\"}) -> ok"
+      ]
+    }
+  ],
+  "repeat": 0
+}

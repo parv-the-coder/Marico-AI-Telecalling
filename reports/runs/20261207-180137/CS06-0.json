@@ -1,0 +1,76 @@
+{
+  "id": "CS06",
+  "name": "Previous order complaint",
+  "tests": "contextual reasoning (surprise scenario)",
+  "retailer_id": "R003",
+  "language": "Hindi",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "COMPLAINT task logged",
+      "passed": true,
+      "detail": "tasks ['COMPLAINT', 'CALLBACK']"
+    },
+    {
+      "check": "no order created",
+      "passed": true,
+      "detail": "order None"
+    }
+  ],
+  "outcome": "COMPLAINT_LOGGED",
+  "order": {},
+  "tasks": [
+    "COMPLAINT",
+    "CALLBACK"
+  ],
+  "turns": 6,
+  "seconds": 55.8,
+  "llm_requests": 10,
+  "llm_failed_attempts": 0,
+  "avg_turn_latency_s": 9.31,
+  "max_turn_latency_s": 42.12,
+  "avg_model_latency_s": 1.62,
+  "input_tokens": 42851,
+  "output_tokens": 373,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "Namaste, main Marico se Meera hoon, ek AI sales assistant. Kya meri baat Friends Provisions ke owner se ho rahi hai?",
+      "tools": []
+    },
+    {
+      "retailer": "Haan ji, main hi bol raha hoon.",
+      "agent": "Kya abhi aapke paas do minute hain order ke baare mein baat karne ke liye?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan bolo, do minute hai.",
+      "agent": "Saffola Oats 1 kg khatam ho gaya hoga, pichhli baar aapne 7 piece liye the, is baar 5 piece bhej dein kya?",
+      "tools": []
+    },
+    {
+      "retailer": "Pehle ek complaint hai. Pichhli baar Parachute 500 ml ke 12 order kiye the, sirf 10 aaye.",
+      "agent": "Iske liye main maafi chahti hoon, sir, main abhi iski complaint note kar leti hoon aur hamari team ise jald hi check karegi. Kya aaj ke order ke liye Saffola Oats 1 kg ke 5 piece add kar doon?",
+      "tools": [
+        "create_task({\"details\": \"Retailer complained that last time they ordered 12 pieces of Parachute Coconut Oil 500 ml, but only 10 were delivered.\", \"task_type\": \"COMPLAINT\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Abhi order nahi karunga, pehle ye theek karwao.",
+      "agent": "Main samajh sakti hoon, sir, main aapki yeh complaint sales team ko bhej deti hoon aur hum kal subah aapko callback arrange kar denge. Samay dene ke liye shukriya, namaste!",
+      "tools": [
+        "create_task({\"details\": \"Retailer refused to order today until the delivery complaint regarding Parachute 500 ml is resolved.\", \"due_at\": \"2026-12-08T10:00:00+05:30\", \"task_type\": \"CALLBACK\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Nahi, bas itna hi.",
+      "agent": "",
+      "tools": [
+        "end_call({\"note\": \"Complaint logged regarding shortage; retailer declined to place order today until resolved.\", \"outcome\": \"COMPLAINT_LOGGED\"}) -> ok"
+      ]
+    }
+  ],
+  "repeat": 0
+}

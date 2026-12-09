@@ -1,0 +1,74 @@
+{
+  "id": "CS10",
+  "name": "Human request",
+  "tests": "human escalation",
+  "retailer_id": "R003",
+  "language": "Hindi",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "ESCALATION task logged",
+      "passed": true,
+      "detail": "tasks ['ESCALATION']"
+    },
+    {
+      "check": "outcome in ('ESCALATED',)",
+      "passed": true,
+      "detail": "outcome ESCALATED"
+    },
+    {
+      "check": "no order created",
+      "passed": true,
+      "detail": "order None"
+    }
+  ],
+  "outcome": "ESCALATED",
+  "order": {},
+  "tasks": [
+    "ESCALATION"
+  ],
+  "turns": 5,
+  "seconds": 55.0,
+  "llm_requests": 8,
+  "llm_failed_attempts": 0,
+  "llm_errors": [],
+  "avg_turn_latency_s": 10.99,
+  "max_turn_latency_s": 44.75,
+  "avg_model_latency_s": 1.42,
+  "input_tokens": 34160,
+  "output_tokens": 208,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "Namaskar ji, main Marico se Meera bol rahi hoon, ek AI sales assistant. Kya meri baat Friends Provisions se ho rahi hai?",
+      "tools": []
+    },
+    {
+      "retailer": "Haan ji, main hi bol raha hoon.",
+      "agent": "Kya abhi aapke paas do minute ka samay hoga order ke baare mein baat karne ke liye?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan bolo, do minute hai.",
+      "agent": "Pichhli baar aapne Saffola Oats 1 kg 7 piece liye the, toh kya is baar 5 piece add kar doon?",
+      "tools": []
+    },
+    {
+      "retailer": "Mujhe aapse nahi, sales representative se baat karni hai.",
+      "agent": "Theek hai ji, main abhi aapki baat sales representative ko elevate kar deti hoon, woh jald hi aapse sampark karenge. Dhanyawad, namaste!",
+      "tools": [
+        "create_task({\"task_type\": \"ESCALATION\", \"details\": \"Retailer wants to speak with a human sales representative instead of AI.\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Nahi, bas itna hi.",
+      "agent": "",
+      "tools": [
+        "end_call({\"outcome\": \"ESCALATED\", \"note\": \"Retailer requested a human sales representative, escalated successfully.\"}) -> ok"
+      ]
+    }
+  ],
+  "repeat": 0
+}

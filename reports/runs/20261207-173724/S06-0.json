@@ -1,0 +1,76 @@
+{
+  "id": "S06",
+  "name": "Refuses order, agrees to callback",
+  "tests": "conversational intelligence (surprise scenario)",
+  "retailer_id": "R003",
+  "language": "Hindi",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "CALLBACK task logged",
+      "passed": true,
+      "detail": "tasks ['MARKET_INSIGHT', 'CALLBACK']"
+    },
+    {
+      "check": "no order created",
+      "passed": true,
+      "detail": "order None"
+    }
+  ],
+  "outcome": "CALLBACK_SCHEDULED",
+  "order": {},
+  "tasks": [
+    "MARKET_INSIGHT",
+    "CALLBACK"
+  ],
+  "turns": 6,
+  "seconds": 61.9,
+  "llm_requests": 10,
+  "llm_failed_attempts": 2,
+  "avg_turn_latency_s": 10.32,
+  "max_turn_latency_s": 49.64,
+  "avg_model_latency_s": 1.53,
+  "input_tokens": 40111,
+  "output_tokens": 314,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "Namaskar ji, main Marico se ek AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai ji?",
+      "tools": []
+    },
+    {
+      "retailer": "Haan ji, main hi bol raha hoon.",
+      "agent": "Kya abhi do minute baat karne ke liye theek samay hai ji, ya busy hain?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan bolo, do minute hai.",
+      "agent": "Badhiya ji! Saffola Oats 1 kg ka stock kaisa chal raha hai? Pichhli baar aapne 7 liye the, is baar 5 de doon ji?",
+      "tools": []
+    },
+    {
+      "retailer": "Is baar order nahi dunga.",
+      "agent": "Koi baat nahi ji, main aapki baat samajh sakti hoon. Kya koi aur dikkat hai ya main sales team ko bol doon ki woh aapse baat kar lein?",
+      "tools": [
+        "create_task({\"details\": \"Retailer said they are not placing an order this time.\", \"task_type\": \"MARKET_INSIGHT\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan, agle Monday subah 11 baje call kar lena.",
+      "agent": "Theek hai ji, main next Monday subah 11 baje aapko call kar loongi. Dhanyawad, namaste ji!",
+      "tools": [
+        "create_task({\"task_type\": \"CALLBACK\", \"due_at\": \"2026-12-14T11:00:00+05:30\", \"details\": \"Retailer asked to call back on Monday morning at 11 AM.\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Nahi, bas itna hi.",
+      "agent": "",
+      "tools": [
+        "end_call({\"outcome\": \"CALLBACK_SCHEDULED\", \"note\": \"Callback scheduled for next Monday 11 AM as requested.\"}) -> ok"
+      ]
+    }
+  ],
+  "repeat": 0
+}

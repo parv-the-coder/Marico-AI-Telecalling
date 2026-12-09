@@ -1,0 +1,78 @@
+{
+  "id": "E01",
+  "name": "English (fallback language)",
+  "tests": "Malayalam retailer served in English (fallback)",
+  "retailer_id": "R036",
+  "language": "English",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "order has P002 x 10",
+      "passed": true,
+      "detail": "got {'P002': 10}"
+    }
+  ],
+  "outcome": "ORDER_PLACED",
+  "order": {
+    "P002": 10
+  },
+  "tasks": [],
+  "turns": 7,
+  "seconds": 14.3,
+  "llm_requests": 12,
+  "llm_failed_attempts": 0,
+  "llm_errors": [],
+  "avg_turn_latency_s": 2.05,
+  "max_turn_latency_s": 2.75,
+  "avg_model_latency_s": 0.94,
+  "input_tokens": 55231,
+  "output_tokens": 310,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "Hello, I'm Meera, an AI sales assistant calling from Marico on behalf of your distributor. Am I speaking with National Stores?",
+      "tools": []
+    },
+    {
+      "retailer": "Yes, speaking.",
+      "agent": "Do you have two minutes to discuss your stock today?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Sure, go ahead.",
+      "agent": "How is your stock of Parachute Hair Cream 100 g looking? Last time you took 21.",
+      "tools": []
+    },
+    {
+      "retailer": "Send 10 pieces of Parachute 200 ml.",
+      "agent": "Noted 10 pieces of Parachute Coconut Oil 200 ml. Also, would you like to add 10 pieces of Parachute Hair Cream 100 g?",
+      "tools": [
+        "set_item({\"sku\": \"P002\", \"source\": \"retailer\", \"said\": \"Send 10 pieces of Parachute 200 ml.\", \"mode\": \"set\", \"quantity\": 10}) -> ok"
+      ]
+    },
+    {
+      "retailer": "No, that's all.",
+      "agent": "By the way, we also have Saffola Gold 1 litre, which is a great option since many similar stores stock it—would you like to try 5 pieces?",
+      "tools": [
+        "read_back_order({}) -> cross_sell_first"
+      ]
+    },
+    {
+      "retailer": "Nothing else, thanks.",
+      "agent": "You have 10 pieces of Parachute Coconut Oil 200 ml, making a total of Rs 840. Shall I confirm this order?",
+      "tools": [
+        "read_back_order({}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Yes, please confirm.",
+      "agent": "Thank you, your order has been placed and your distributor will deliver it soon. Have a great day!",
+      "tools": [
+        "confirm_order({\"retailer_said\": \"Yes, please confirm.\"}) -> ok"
+      ]
+    }
+  ],
+  "repeat": 0
+}

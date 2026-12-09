@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marico AI Telecaller · prototype</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --ink: #1d2433; --muted: #667085; --line: #e4e7ec;
+    --accent: #0b6bcb; --ok: #12805c; --warn: #b54708; --bad: #c01048;
+    --agent: #eef4ff; --retailer: #f2f4f7;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", "Noto Sans", "Noto Sans Devanagari", "Noto Sans Tamil", sans-serif; color: var(--ink); background: var(--bg); }
+  header { display: flex; align-items: center; gap: 16px; padding: 12px 20px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 16px; margin: 0; }
+  header .sub { color: var(--muted); font-size: 13px; }
+  main { display: grid; grid-template-columns: 300px 1fr 380px; gap: 16px; padding: 16px; height: calc(100vh - 54px); }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; overflow: auto; min-height: 0; }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 10px; }
+  h3 { font-size: 13px; margin: 14px 0 6px; }
+  label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+  select, input[type=text], button { font: inherit; }
+  select, input[type=text] { width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  button { padding: 9px 14px; border-radius: 6px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+  button:disabled { opacity: .5; cursor: default; }
+  .row { display: flex; gap: 8px; margin-top: 12px; }
+  .hint { color: var(--muted); font-size: 12px; margin-top: 8px; }
+  #convo { display: flex; flex-direction: column; }
+  #messages { flex: 1; overflow: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 4px; }
+  .msg { max-width: 82%; padding: 8px 12px; border-radius: 10px; white-space: pre-wrap; }
+  .msg.agent { background: var(--agent); align-self: flex-start; }
+  .msg.retailer { background: var(--retailer); align-self: flex-end; }
+  .msg.filler { opacity: .6; font-style: italic; }
+  .msg .meta { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .sys { align-self: center; color: var(--muted); font-size: 12px; }
+  .sys.err { color: var(--bad); }
+  #status { display: flex; align-items: center; gap: 8px; padding: 8px 0; color: var(--muted); font-size: 13px; }
+  #dot { width: 10px; height: 10px; border-radius: 50%; background: #d0d5dd; }
+  #dot.listening { background: var(--ok); }
+  #dot.speaking { background: var(--accent); animation: pulse 1s infinite; }
+  #dot.thinking, #dot.transcribing { background: var(--warn); animation: pulse 1s infinite; }
+  #dot.recording { background: var(--bad); animation: pulse .6s infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
+  #meter { height: 4px; background: var(--line); border-radius: 2px; flex: 1; overflow: hidden; }
+  #meter > div { height: 100%; width: 0; background: var(--ok); transition: width .08s; }
+  .composer { display: flex; gap: 8px; border-top: 1px solid var(--line); padding-top: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .pill { display: inline-block; padding: 1px 7px; border-radius: 10px; font-size: 11px; background: var(--retailer); }
+  .trace div { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; padding: 3px 0; border-bottom: 1px dashed var(--line); }
+  .trace .ok { color: var(--ok); } .trace .no { color: var(--bad); }
+  .total { font-weight: 600; text-align: right; margin-top: 6px; }
+  pre { background: var(--retailer); padding: 8px; border-radius: 6px; font-size: 11.5px; overflow: auto; }
+  .why { color: var(--muted); font-size: 11.5px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Marico AI Telecaller</h1>
+  <span class="sub">Prototype: Meera calls a General Trade retailer. You play the retailer.</span>
+  <a href="/dashboard" style="margin-left:auto;color:var(--accent)">Outcomes dashboard →</a>
+</header>
+<main>
+  <section>
+    <h2>Call setup</h2>
+    <label for="retailer">Retailer (sorted by call priority)</label>
+    <select id="retailer"></select>
+    <div class="hint" id="reason"></div>
+    <label for="mode">Voice</label>
+    <select id="mode">
+      <option value="sarvam">Sarvam voice (Hindi, Tamil, English)</option>
+      <option value="browser">Browser voice (Chrome, free)</option>
+      <option value="text">Text only</option>
+    </select>
+    <div class="hint" id="modehint"></div>
+    <div class="row">
+      <button class="primary" id="callBtn">Start call</button>
+      <button class="danger" id="hangBtn" disabled>Hang up</button>
+    </div>
+    <h3>How to test</h3>
+    <div class="hint">Speak after Meera finishes, as a shopkeeper would. Try: change a quantity midway, ask for
+      "2 box", ask for an out-of-stock item, switch to English, complain about a past delivery, or say
+      you're busy. The right panel shows each decision the agent makes.</div>
+  </section>
+
+  <section id="convo">
+    <h2>Conversation</h2>
+    <div id="messages"><div class="sys">Pick a retailer and start the call.</div></div>
+    <div id="status"><span id="dot"></span><span id="stage">idle</span><div id="meter"><div></div></div></div>
+    <div class="composer">
+      <input type="text" id="typed" placeholder="Type what the retailer says (works in every mode)" disabled>
+      <button id="sendBtn" disabled>Send</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Agent view</h2>
+    <div id="brief" class="hint">The pre-call brief appears here.</div>
+    <h3>Live order</h3>
+    <div id="cart" class="hint">Empty</div>
+    <h3>Decisions and guardrails</h3>
+    <div id="trace" class="trace hint">Tool calls appear here.</div>
+    <div id="result"></div>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const LANG_CODE = { Hindi: "hi-IN", Tamil: "ta-IN", English: "en-IN" };
+let ws = null, mode = "sarvam", language = "Hindi", callActive = false;
+let cfg = { sarvam: false };
+
+// ---------------------------------------------------------------- setup
+async function init() {
+  cfg = await (await fetch("/api/config")).json();
+  const rows = await (await fetch("/api/retailers")).json();
+  for (const r of rows) {
+    const o = document.createElement("option");
+    o.value = r.id;
+    o.textContent = `${r.id} · ${r.name} · ${r.city} · ${r.language}${r.agent_language !== r.language ? " → " + r.agent_language : ""}${r.call ? "" : " · DO NOT CALL"}`;
+    o.dataset.reason = r.reason;
+    $("retailer").appendChild(o);
+  }
+  // put a Tamil and a Hindi retailer near the top for quick demos
+  $("retailer").onchange = () => { $("reason").textContent = $("retailer").selectedOptions[0].dataset.reason; };
+  $("retailer").onchange();
+  if (!cfg.sarvam) { $("mode").value = "browser"; }
+  $("mode").onchange = modeHint; modeHint();
+}
+function modeHint() {
+  const m = $("mode").value;
+  $("modehint").textContent =
+    m === "sarvam" ? (cfg.sarvam ? "Server-side speech: best for Hinglish and Tamil." : "SARVAM_API_KEY is not set: this mode won't work yet.")
+    : m === "browser" ? "Uses Chrome's speech recognition and voices. Free; turn-based." : "No audio: type the retailer's lines.";
+}
+
+// ------------------------------------------------------------ messages
+function addMsg(kind, text, meta) {
+  const box = $("messages");
+  const d = document.createElement("div");
+  d.className = kind.startsWith("sys") ? kind.replace("sys", "sys") : `msg ${kind}`;
+  d.textContent = text;
+  if (meta) { const m = document.createElement("span"); m.className = "meta"; m.textContent = meta; d.appendChild(m); }
+  box.appendChild(d); box.scrollTop = box.scrollHeight;
+}
+function setStage(stage) { $("stage").textContent = stage; $("dot").className = stage; }
+const fmt = (n) => "₹" + Number(n).toLocaleString("en-IN");
+
+function renderBrief(b) {
+  const r = b.retailer;
+  let h = `<b>${r.name}</b> (${r.id}) · ${r.city}<br>${r.outlet_type}, ${r.segment} · distributor ${r.distributor_id}<br>
+    Prefers ${r.preferred_language} → agent speaks <span class="pill">${r.agent_language}</span> · typical order ${fmt(r.typical_order_value_inr)}`;
+  h += `<h3>Due now (what Meera will suggest)</h3><table><tr><th>Product</th><th class="num">Last</th><th class="num">Suggest</th><th class="num">Stock</th></tr>`;
+  for (const x of b.basket) h += `<tr title="${x.why}"><td>${x.product}<div class="why">${x.why}</div></td><td class="num">${x.last}</td><td class="num">${x.suggest}</td><td class="num">${x.stock}</td></tr>`;
+  h += `</table>`;
+  if (b.unavailable.length) h += `<div class="why">Out of stock at distributor: ${b.unavailable.join(", ")}</div>`;
+  if (b.cross_sell) h += `<h3>Cross-sell (once)</h3>${b.cross_sell.product} × ${b.cross_sell.qty}<div class="why">${b.cross_sell.why}</div>`;
+  else if (b.trade_up) h += `<h3>Trade-up (once)</h3>${b.trade_up.product} × ${b.trade_up.qty}<div class="why">${b.trade_up.why}</div>`;
+  if (b.open_issues.length) h += `<h3>Open issues</h3>${b.open_issues.join("<br>")}`;
+  $("brief").innerHTML = h; $("brief").classList.remove("hint");
+}
+function renderCart(cart) {
+  if (!cart.lines.length) { $("cart").innerHTML = "Empty"; $("cart").className = "hint"; return; }
+  let h = `<table><tr><th>Product</th><th class="num">Qty</th><th class="num">Value</th></tr>`;
+  for (const l of cart.lines) h += `<tr><td>${l.product} ${l.pack_size}</td><td class="num">${l.quantity}</td><td class="num">${fmt(l.line_value_inr)}</td></tr>`;
+  h += `</table><div class="total">${fmt(cart.total_value_inr)} ${cart.read_back_done ? "· read back ✓" : ""}</div>`;
+  $("cart").innerHTML = h; $("cart").className = "";
+}
+function addTrace(events) {
+  const t = $("trace");
+  if (t.classList.contains("hint")) { t.innerHTML = ""; t.classList.remove("hint"); }
+  for (const e of events) {
+    const d = document.createElement("div");
+    d.innerHTML = `<span class="${e.ok ? "ok" : "no"}">${e.ok ? "✓" : "✗"}</span> ${e.tool}(${e.what || ""}) <span class="why">${e.detail || ""}</span>`;
+    t.appendChild(d);
+  }
+  t.scrollTop = t.scrollHeight;
+}
+
+// ------------------------------------------------------------ the call
+$("callBtn").onclick = async () => {
+  mode = $("mode").value;
+  $("messages").innerHTML = ""; $("trace").innerHTML = "Tool calls appear here."; $("trace").className = "trace hint";
+  $("cart").innerHTML = "Empty"; $("result").innerHTML = "";
+  if (mode === "sarvam") { try { await startMic(); } catch (e) { addMsg("sys err", "Microphone unavailable: " + e.message); return; } }
+  if (mode === "browser" && !("webkitSpeechRecognition" in window || "SpeechRecognition" in window)) {
+    addMsg("sys err", "This browser has no speech recognition. Use Chrome, or Text mode."); return;
+  }
+  const proto = location.protocol === "https:" ? "wss" : "ws";
+  ws = new WebSocket(`${proto}://${location.host}/ws/call?retailer=${$("retailer").value}&mode=${mode}`);
+  ws.onmessage = (ev) => onServer(JSON.parse(ev.data));
+  ws.onclose = () => endUi();
+  callActive = true;
+  $("callBtn").disabled = true; $("hangBtn").disabled = false; $("typed").disabled = false; $("sendBtn").disabled = false;
+  addMsg("sys", "Calling…");
+};
+$("hangBtn").onclick = () => { if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "hangup" })); };
+$("sendBtn").onclick = sendTyped;
+$("typed").onkeydown = (e) => { if (e.key === "Enter") sendTyped(); };
+function sendTyped() {
+  const t = $("typed").value.trim();
+  if (!t || !ws || ws.readyState !== 1) return;
+  stopPlayback();
+  ws.send(JSON.stringify({ type: "text", text: t }));
+  $("typed").value = "";
+}
+
+function onServer(m) {
+  switch (m.type) {
+    case "brief": renderBrief(m); language = m.retailer.agent_language; addMsg("sys", `Call ${m.call_id} connected`); break;
+    case "status": setStage(m.stage === "listening" && agentSpeaking ? "speaking" : m.stage); break;
+    case "transcript": addMsg("retailer", m.text, m.language ? `heard as ${m.language}` : ""); break;
+    case "filler": addMsg("agent filler", m.text); speak(m.text, m.audio, m.language); break;
+    case "agent": {
+      language = m.language;
+      const t = m.timing || {}; const parts = [];
+      if (t.stt_s != null) parts.push(`speech→text ${t.stt_s}s`);
+      if (t.agent_s != null) parts.push(`agent ${t.agent_s}s`);
+      if (t.tts_s != null) parts.push(`text→speech ${t.tts_s}s`);
+      if (m.text) { addMsg("agent", m.text, `${m.language}${parts.length ? " · " + parts.join(" · ") : ""}`); speak(m.text, m.audio, m.language); }
+      break;
+    }
+    case "state": renderCart(m.cart); if (m.events.length) addTrace(m.events); break;
+    case "ended": {
+      callActive = false;
+      addMsg("sys", `Call ended · outcome ${m.outcome}`);
+      let h = `<h3>Outcome: ${m.outcome}</h3>`;
+      if (m.order) h += `<div class="why">Structured order sent to the distributor's order system:</div><pre>${JSON.stringify(m.order, null, 2)}</pre>`;
+      if (m.tasks.length) h += `<div class="why">Follow-ups for the sales team: ${m.tasks.map(t => t.task_type).join(", ")}</div>`;
+      $("result").innerHTML = h;
+      break;
+    }
+    case "sync": {
+      const d = document.createElement("div"); d.className = "why";
+      d.textContent = m.status === "ACKED"
+        ? `Distributor system accepted it: ref ${m.dms_ref}, delivery ${m.expected_delivery}.`
+        : `Distributor system: ${m.status}${m.last_error ? " (" + m.last_error + ")" : ""}. The order is queued and will be retried.`;
+      $("result").appendChild(d);
+      break;
+    }
+    case "error": addMsg("sys err", m.message); if (m.fatal) endUi(); break;
+  }
+}
+function endUi() {
+  callActive = false;
+  $("callBtn").disabled = false; $("hangBtn").disabled = true; $("typed").disabled = true; $("sendBtn").disabled = true;
+  stopMic(); stopRecognition(); setStage("idle");
+}
+
+// ------------------------------------------------------- audio output
+let queue = [], agentSpeaking = false, current = null;
+function speak(text, audioB64, lang) {
+  if (mode === "text") return;
+  if (mode === "browser") { queue.push({ text, lang }); }
+  else if (audioB64) { queue.push({ audio: audioB64 }); }
+  else return;
+  if (!agentSpeaking) playNext();
+}
+function playNext() {
+  const item = queue.shift();
+  if (!item) { agentSpeaking = false; if (callActive) { setStage("listening"); if (mode === "browser") startRecognition(); } return; }
+  agentSpeaking = true; setStage("speaking");
+  if (item.audio) {
+    current = new Audio("data:audio/wav;base64," + item.audio);
+    current.onended = playNext; current.onerror = playNext;
+    current.play().catch(playNext);
+  } else {
+    stopRecognition();
+    const u = new SpeechSynthesisUtterance(item.text);
+    u.lang = LANG_CODE[item.lang] || "en-IN";
+    const v = speechSynthesis.getVoices().find(v => v.lang === u.lang);
+    if (v) u.voice = v;
+    u.onend = playNext; u.onerror = playNext;
+    speechSynthesis.speak(u);
+  }
+}
+function stopPlayback() {
+  queue = [];
+  if (current) { current.pause(); current = null; }
+  if (mode === "browser") speechSynthesis.cancel();
+  agentSpeaking = false;
+}
+
+// ------------------------------------- Sarvam mode: mic + voice activity
+let audioCtx = null, micStream = null, proc = null;
+const VAD = { floor: 0.004, speaking: false, above: 0, below: 0, chunks: [], pre: [], startedAt: 0 };
+async function startMic() {
+  micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+  audioCtx = new AudioContext();
+  const src = audioCtx.createMediaStreamSource(micStream);
+  proc = audioCtx.createScriptProcessor(4096, 1, 1);
+  src.connect(proc); proc.connect(audioCtx.destination);
+  proc.onaudioprocess = (e) => onFrame(e.inputBuffer.getChannelData(0), audioCtx.sampleRate);
+}
+function stopMic() {
+  if (proc) { proc.disconnect(); proc = null; }
+  if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
+  if (audioCtx) { audioCtx.close(); audioCtx = null; }
+}
+function onFrame(input, rate) {
+  if (!callActive || mode !== "sarvam") return;
+  const frame = downsample(input, rate, 16000);
+  let sum = 0; for (const s of frame) sum += s * s;
+  const rms = Math.sqrt(sum / frame.length);
+  $("meter").firstElementChild.style.width = Math.min(100, rms * 900) + "%";
+  if (!VAD.speaking) VAD.floor = 0.95 * VAD.floor + 0.05 * Math.min(rms, 0.05);
+  // while Meera talks, only a clearly louder voice counts (barge-in), not her echo
+  const thr = Math.max(0.012, VAD.floor * 3.5) * (agentSpeaking ? 2.5 : 1);
+  if (!VAD.speaking) {
+    VAD.pre.push(frame); if (VAD.pre.length > 3) VAD.pre.shift();
+    VAD.above = rms > thr ? VAD.above + 1 : 0;
+    if (VAD.above >= 2) {
+      VAD.speaking = true; VAD.chunks = [...VAD.pre]; VAD.below = 0; VAD.startedAt = performance.now();
+      if (agentSpeaking) stopPlayback();          // barge-in
+      setStage("recording");
+    }
+  } else {
+    VAD.chunks.push(frame);
+    VAD.below = rms > thr * 0.7 ? 0 : VAD.below + 1;
+    const ms = performance.now() - VAD.startedAt;
+    if (VAD.below >= 9 || ms > 28000) {           // ~0.75 s of silence ends the utterance
+      VAD.speaking = false;
+      const total = VAD.chunks.reduce((n, c) => n + c.length, 0);
+      if (total > 16000 * 0.35 && ws && ws.readyState === 1) ws.send(encodeWav(VAD.chunks, total));
+      VAD.chunks = []; setStage("transcribing");
+    }
+  }
+}
+function downsample(buf, from, to) {
+  if (from === to) return Float32Array.from(buf);
+  const ratio = from / to, out = new Float32Array(Math.floor(buf.length / ratio));
+  for (let i = 0; i < out.length; i++) {
+    const a = Math.floor(i * ratio), b = Math.min(buf.length, Math.floor((i + 1) * ratio));
+    let s = 0; for (let j = a; j < b; j++) s += buf[j]; out[i] = s / Math.max(1, b - a);
+  }
+  return out;
+}
+function encodeWav(chunks, total) {
+  const buf = new ArrayBuffer(44 + total * 2), v = new DataView(buf);
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, "RIFF"); v.setUint32(4, 36 + total * 2, true); w(8, "WAVE"); w(12, "fmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 16000, true); v.setUint32(28, 32000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  w(36, "data"); v.setUint32(40, total * 2, true);
+  let o = 44;
+  for (const c of chunks) for (const s of c) { v.setInt16(o, Math.max(-1, Math.min(1, s)) * 0x7fff, true); o += 2; }
+  return buf;
+}
+
+// ------------------------------------------- Browser mode: Web Speech API
+let rec = null, recOn = false;
+function startRecognition() {
+  if (mode !== "browser" || !callActive || recOn) return;
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition;
+  rec = new R(); rec.lang = LANG_CODE[language] || "hi-IN"; rec.interimResults = false; rec.maxAlternatives = 1;
+  rec.onresult = (e) => { const t = e.results[0][0].transcript; if (t && ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "text", text: t })); };
+  rec.onend = () => { recOn = false; if (callActive && !agentSpeaking) setTimeout(startRecognition, 250); };
+  rec.onerror = () => { recOn = false; };
+  recOn = true; setStage("listening"); rec.start();
+}
+function stopRecognition() { if (rec && recOn) { try { rec.abort(); } catch (e) {} } recOn = false; }
+
+init();
+</script>
+</body>
+</html>

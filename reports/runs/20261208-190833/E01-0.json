@@ -1,0 +1,72 @@
+{
+  "id": "E01",
+  "name": "English (fallback language)",
+  "tests": "Malayalam retailer served in English (fallback)",
+  "retailer_id": "R036",
+  "language": "English",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "order has P002 x 10",
+      "passed": true,
+      "detail": "got {'P002': 10}"
+    }
+  ],
+  "outcome": "ORDER_PLACED",
+  "order": {
+    "P002": 10
+  },
+  "tasks": [],
+  "turns": 6,
+  "seconds": 35.4,
+  "llm_requests": 11,
+  "llm_failed_attempts": 0,
+  "llm_errors": [],
+  "avg_turn_latency_s": 5.9,
+  "max_turn_latency_s": 13.31,
+  "avg_model_latency_s": 1.32,
+  "input_tokens": 49970,
+  "output_tokens": 292,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "Hello sir, I'm Meera, an AI assistant calling from Marico. Am I speaking with National Stores?",
+      "tools": []
+    },
+    {
+      "retailer": "Yes, speaking.",
+      "agent": "Do you have two minutes to discuss your regular stock requirements today, sir?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Sure, go ahead.",
+      "agent": "How is your stock for Parachute Hair Cream right now, sir?",
+      "tools": []
+    },
+    {
+      "retailer": "Send 10 pieces of Parachute 200 ml.",
+      "agent": "Noted, ten pieces of Parachute Coconut Oil 200 ml. How about Parachute Hair Cream 100 g, sir? Last time you took twenty-one.",
+      "tools": [
+        "set_item({\"source\": \"retailer\", \"quantity\": 10, \"mode\": \"set\", \"said\": \"10 pieces of Parachute 200 ml\", \"sku\": \"P002\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "No, that's all.",
+      "agent": "You have 10 pieces of Parachute Coconut Oil 200 ml, for a total of 840 rupees. Shall I confirm this order, sir?",
+      "tools": [
+        "read_back_order({}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Yes, please confirm.",
+      "agent": "Thank you, sir. Your order is confirmed and your distributor will deliver it soon. Have a great day!",
+      "tools": [
+        "confirm_order({\"retailer_said\": \"Yes, please confirm.\"}) -> ok",
+        "end_call({\"outcome\": \"ORDER_PLACED\", \"note\": \"Order placed for 10 pieces of Parachute Coconut Oil 200 ml.\"}) -> ok"
+      ]
+    }
+  ],
+  "repeat": 0
+}

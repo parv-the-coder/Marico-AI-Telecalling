@@ -1,0 +1,94 @@
+{
+  "id": "CS04",
+  "name": "Quantity changed",
+  "tests": "order-state management (surprise scenario)",
+  "retailer_id": "R002",
+  "language": "Hindi",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "order has P001 x 15",
+      "passed": true,
+      "detail": "got {'P001': 15}"
+    },
+    {
+      "check": "outcome in ('ORDER_PLACED',)",
+      "passed": true,
+      "detail": "outcome ORDER_PLACED"
+    }
+  ],
+  "outcome": "ORDER_PLACED",
+  "order": {
+    "P001": 15
+  },
+  "tasks": [],
+  "turns": 8,
+  "seconds": 59.9,
+  "llm_requests": 15,
+  "llm_failed_attempts": 2,
+  "llm_errors": [
+    "quota_wait_too_long"
+  ],
+  "avg_turn_latency_s": 7.48,
+  "max_turn_latency_s": 46.57,
+  "avg_model_latency_s": 0.93,
+  "input_tokens": 69302,
+  "output_tokens": 439,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "Namaste, main Marico se AI assistant bol rahi hoon. Kya meri baat Modern Kirana Store se ho rahi hai?",
+      "tools": []
+    },
+    {
+      "retailer": "Haan ji, main hi bol raha hoon.",
+      "agent": "Kya abhi aapse do minute baat ho sakti hai?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan bolo, do minute hai.",
+      "agent": "Pichhli baar aapne Saffola Active 1 litre ke do piece liye the, is baar chaar piece bhej dein kya?",
+      "tools": []
+    },
+    {
+      "retailer": "Parachute 500 ml ke 10 bhej do.",
+      "agent": "Saffola Active 1 litre ke chaar piece add kar loon kya?",
+      "tools": [
+        "find_product({\"query\": \"Parachute Coconut Oil\", \"pack_size\": \"500 ml\"}) -> ok",
+        "set_item({\"mode\": \"set\", \"source\": \"retailer\", \"unit\": \"piece\", \"said\": \"Parachute 500 ml ke 10 bhej do\", \"quantity\": 10, \"sku\": \"P001\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Nahi nahi, 10 nahi, 15 kar do.",
+      "agent": "Saffola Active 1 litre ke char piece add kar lein?",
+      "tools": [
+        "set_item({\"unit\": \"piece\", \"mode\": \"set\", \"said\": \"10 nahi, 15 kar do\", \"quantity\": 15, \"sku\": \"P001\", \"source\": \"retailer\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Nahi, bas itna hi.",
+      "agent": "Parachute Hair Cream 100 g ka paanch piece ka trial pack rakh lein, aapke yahan ke dukaandar ise kaafi pasand kar rahe hain?",
+      "tools": [
+        "read_back_order({}) -> cross_sell_first"
+      ]
+    },
+    {
+      "retailer": "Bas, aur kuch nahi chahiye.",
+      "agent": "Aapke order mein Parachute Coconut Oil 500 ml ke 15 piece hain, aur total value 2640 rupaye hai. Kya main ise confirm kar doon?",
+      "tools": [
+        "read_back_order({}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan, confirm kar do.",
+      "agent": "Dhanyavaad ji, aapka order confirm ho gaya hai. Distributor jald deliver karenge. Namaste!",
+      "tools": [
+        "confirm_order({\"retailer_said\": \"Haan, confirm kar do.\"}) -> ok",
+        "end_call({\"outcome\": \"ORDER_PLACED\", \"note\": \"Order placed successfully for Parachute Coconut Oil 500 ml 15 pieces, total Rs 2640.\"}) -> ok"
+      ]
+    }
+  ],
+  "repeat": 0
+}

@@ -1,0 +1,76 @@
+{
+  "id": "CS14",
+  "name": "Cross-sell opportunity",
+  "tests": "one relevant, non-pushy suggestion",
+  "retailer_id": "R003",
+  "language": "Hindi",
+  "status": "FAIL",
+  "checks": [
+    {
+      "check": "order has P001 x 10",
+      "passed": true,
+      "detail": "got {'P001': 10}"
+    },
+    {
+      "check": "one relevant suggestion, not repeated",
+      "passed": false,
+      "detail": "0 turns mention ['livon serum']"
+    }
+  ],
+  "outcome": "ORDER_PLACED",
+  "order": {
+    "P001": 10
+  },
+  "tasks": [],
+  "turns": 6,
+  "seconds": 56.4,
+  "llm_requests": 10,
+  "llm_failed_attempts": 0,
+  "llm_errors": [],
+  "avg_turn_latency_s": 9.41,
+  "max_turn_latency_s": 45.89,
+  "avg_model_latency_s": 1.11,
+  "input_tokens": 44404,
+  "output_tokens": 280,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "Namaskar ji, main Marico se AI assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?",
+      "tools": []
+    },
+    {
+      "retailer": "Haan ji, main hi bol raha hoon.",
+      "agent": "Kya aapke paas do minute hain order ke baare mein baat karne ke liye?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan bolo, do minute hai.",
+      "agent": "Pichhli baar aapne Saffola Oats 1 kg ke 7 packets liye the, toh is baar 5 packet add kar dein?",
+      "tools": []
+    },
+    {
+      "retailer": "Parachute 500 ml ke 10 bhej do.",
+      "agent": "Theek hai, Parachute 500 ml ke 10 piece add kar diye hain. Saffola Oats 1 kg ke 5 packet add karein kya?",
+      "tools": [
+        "set_item({\"mode\": \"set\", \"quantity\": 10, \"source\": \"retailer\", \"sku\": \"P001\", \"said\": \"Parachute 500 ml ke 10 bhej do\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Nahi, bas itna hi.",
+      "agent": "Aapka order sun lijiye: Parachute Coconut Oil 500 ml ke 10 piece, total 1,760 rupees. Kya ye confirm kar dein?",
+      "tools": [
+        "read_back_order({}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan, confirm kar do.",
+      "agent": "Shukriya ji, aapka order place ho gaya hai aur distributor jald hi deliver kar denge. Alvida!",
+      "tools": [
+        "confirm_order({\"retailer_said\": \"Haan, confirm kar do.\"}) -> ok"
+      ]
+    }
+  ],
+  "repeat": 0
+}

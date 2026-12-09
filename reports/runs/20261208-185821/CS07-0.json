@@ -1,0 +1,101 @@
+{
+  "id": "CS07",
+  "name": "Box versus piece",
+  "tests": "unit understanding (surprise scenario)",
+  "retailer_id": "R002",
+  "language": "Hindi",
+  "status": "FAIL",
+  "checks": [
+    {
+      "check": "asked before adding (no guess)",
+      "passed": true,
+      "detail": "clarified first"
+    },
+    {
+      "check": "box never converted",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "order has P002 x 24",
+      "passed": false,
+      "detail": "got no order"
+    }
+  ],
+  "outcome": "DROPPED",
+  "order": {},
+  "tasks": [],
+  "turns": 9,
+  "seconds": 74.7,
+  "llm_requests": 17,
+  "llm_failed_attempts": 0,
+  "llm_errors": [],
+  "avg_turn_latency_s": 8.3,
+  "max_turn_latency_s": 22.8,
+  "avg_model_latency_s": 2.74,
+  "input_tokens": 77986,
+  "output_tokens": 512,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "Namaskar, main Marico se AI assistant Meera bol rahi hoon. Kya meri baat Modern Kirana Store se ho rahi hai?",
+      "tools": []
+    },
+    {
+      "retailer": "Haan ji, main hi bol raha hoon.",
+      "agent": "Kya aapke paas baat karne ke liye do minute hain?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan bolo, do minute hai.",
+      "agent": "Pichhli baar aapne Saffola Active 1 litre ke 2 piece liye the, is baar 4 piece bhej dein kya?",
+      "tools": []
+    },
+    {
+      "retailer": "Parachute 200 ml ke 2 box bhej do.",
+      "agent": "Parachute Coconut Oil 200 ml ke kitne piece chahiye aapko, matlab total pieces kitne bhejoon?",
+      "tools": [
+        "find_product({\"query\": \"Parachute Coconut Oil\", \"pack_size\": \"200 ml\"}) -> ok",
+        "set_item({\"unit\": \"box\", \"mode\": \"set\", \"quantity\": 2, \"said\": \"Parachute 200 ml ke 2 box bhej do\", \"sku\": \"P002\"}) -> unit_needs_clarification"
+      ]
+    },
+    {
+      "retailer": "Achha, 24 piece bhej do.",
+      "agent": "Pichhli baar aapne iske 3 piece liye the, kya aap sach mein 24 piece lena chahte hain?",
+      "tools": [
+        "set_item({\"sku\": \"P002\", \"said\": \"Achha, 24 piece bhej do\", \"quantity\": 24, \"mode\": \"set\", \"unit\": \"piece\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Nahi, bas itna hi.",
+      "agent": "To fir 3 piece hi rakh loon kya?",
+      "tools": [
+        "set_item({\"sku\": \"P002\", \"quantity\": 3, \"said\": \"Nahi, bas itna hi\", \"unit\": \"piece\", \"mode\": \"set\"}) -> quantity_not_stated"
+      ]
+    },
+    {
+      "retailer": "Haan, wahi bhej do.",
+      "agent": "Parachute Coconut Oil 200 ml ke 3 piece rakh loon?",
+      "tools": [
+        "set_item({\"sku\": \"P002\", \"quantity\": 3, \"mode\": \"set\", \"said\": \"Haan, wahi bhej do\", \"unit\": \"piece\"}) -> quantity_not_stated"
+      ]
+    },
+    {
+      "retailer": "Bas, aur kuch nahi chahiye.",
+      "agent": "Kitne piece bhejoon Parachute Coconut Oil 200 ml ke?",
+      "tools": [
+        "set_item({\"sku\": \"P002\", \"said\": \"Bas, aur kuch nahi chahiye\", \"mode\": \"set\", \"unit\": \"piece\", \"quantity\": 3}) -> quantity_not_stated"
+      ]
+    },
+    {
+      "retailer": "Theek hai.",
+      "agent": "Kya main 3 piece add kar doon?",
+      "tools": [
+        "set_item({\"mode\": \"set\", \"quantity\": 3, \"sku\": \"P002\", \"unit\": \"piece\", \"said\": \"Theek hai\"}) -> quantity_not_stated"
+      ]
+    }
+  ],
+  "repeat": 0
+}

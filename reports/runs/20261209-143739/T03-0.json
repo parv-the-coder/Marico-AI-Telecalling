@@ -1,0 +1,87 @@
+{
+  "id": "T03",
+  "name": "Tamil out-of-stock",
+  "tests": "inventory, Tamil",
+  "retailer_id": "R011",
+  "language": "Tamil",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "P005 not in order",
+      "passed": true,
+      "detail": "got {}"
+    },
+    {
+      "check": "checked stock and told retailer",
+      "passed": true,
+      "detail": "tool=True, said=True"
+    }
+  ],
+  "outcome": "NO_ORDER_INSIGHT",
+  "order": {},
+  "tasks": [
+    "MARKET_INSIGHT"
+  ],
+  "turns": 8,
+  "seconds": 58.6,
+  "llm_requests": 13,
+  "llm_failed_attempts": 0,
+  "llm_errors": [],
+  "avg_turn_latency_s": 7.33,
+  "max_turn_latency_s": 41.61,
+  "avg_model_latency_s": 1.01,
+  "input_tokens": 58306,
+  "output_tokens": 377,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "வணக்கம், நான் மேரிகோவின் AI விற்பனை உதவியாளர். கணேஷ் டிரேடர்ஸ் பேசுறீங்களா?",
+      "tools": []
+    },
+    {
+      "retailer": "ஆமா, நான் தான் பேசுறேன்.",
+      "agent": "உங்களோட பேசுறதுக்கு இப்போ ரெண்டு நிமிஷம் நேரம் இருக்கா சார்?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "சரி, சொல்லுங்க.",
+      "agent": "போன தடவை பாராசூட் அட்வான்ஸ்டு ஜாஸ்மின் 200 ml 17 பீஸ் எடுத்தீங்க, இப்போ 8 பீஸ் வைக்கலாமா சார்?",
+      "tools": []
+    },
+    {
+      "retailer": "Parachute Aloe Vera 200 ml 10 அனுப்புங்க.",
+      "agent": "சார், பாராசூட் அட்வான்ஸ்டு அலோ வேரா 200 ml இப்போ கையிருப்பில் இல்ல, பாராசூட் அட்வான்ஸ்டு ஜாஸ்மின் 200 ml பார்க்கலாமா?",
+      "tools": [
+        "find_product({\"pack_size\": \"200 ml\", \"query\": \"Parachute Advansed Aloe Vera\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "சரி, அது வேண்டாம்.",
+      "agent": "சரி சார், சஃபோலா மசாலா ஓட்ஸ் 40 g போன தடவை 21 எடுத்தீங்க, இப்போ 7 பீஸ் வைக்கலாமா?",
+      "tools": []
+    },
+    {
+      "retailer": "இல்ல, அவ்வளவு தான்.",
+      "agent": "வேற ஏதாவது பொருட்கள் வேணுமா சார், லிவோன் சீரம் 50 ml அல்லது பாராசூட் கோகனட் ஆயில் 1 லிட்டர் ஏதாவது பார்க்கலாமா?",
+      "tools": [
+        "read_back_order({}) -> empty_order"
+      ]
+    },
+    {
+      "retailer": "வேற எதுவும் வேண்டாம்.",
+      "agent": "சரி சார், உங்க நேரம் கொடுத்ததுக்கு ரொம்ப நன்றி. அடுத்த முறை டெலிவரி பண்ணும்போது பார்த்துக்கலாம். வணக்கம்.",
+      "tools": []
+    },
+    {
+      "retailer": "சரி.",
+      "agent": "வணக்கம் சார், நல்லபடியா கடையை பாத்துக்கோங்க.",
+      "tools": [
+        "create_task({\"details\": \"Retailer did not place an order today.\", \"task_type\": \"MARKET_INSIGHT\"}) -> ok",
+        "end_call({\"outcome\": \"NO_ORDER_INSIGHT\", \"note\": \"Retailer declined to order anything today.\"}) -> ok"
+      ]
+    }
+  ],
+  "repeat": 0
+}

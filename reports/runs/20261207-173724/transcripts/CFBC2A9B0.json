@@ -1,0 +1,254 @@
+{
+  "call_id": "CFBC2A9B0",
+  "retailer_id": "R003",
+  "outcome": "CALLBACK_SCHEDULED",
+  "order_id": null,
+  "languages": [
+    "Hindi"
+  ],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "Namaskar ji, main Marico se ek AI sales assistant bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai ji?",
+      "language": "Hindi"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Haan ji, main hi bol raha hoon."
+    },
+    {
+      "speaker": "agent",
+      "text": "Kya abhi do minute baat karne ke liye theek samay hai ji, ya busy hain?",
+      "language": "Hindi"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Haan bolo, do minute hai."
+    },
+    {
+      "speaker": "agent",
+      "text": "Badhiya ji! Saffola Oats 1 kg ka stock kaisa chal raha hai? Pichhli baar aapne 7 liye the, is baar 5 de doon ji?",
+      "language": "Hindi"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Is baar order nahi dunga."
+    },
+    {
+      "speaker": "agent",
+      "text": "Koi baat nahi ji, main aapki baat samajh sakti hoon. Kya koi aur dikkat hai ya main sales team ko bol doon ki woh aapse baat kar lein?",
+      "language": "Hindi"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Haan, agle Monday subah 11 baje call kar lena."
+    },
+    {
+      "speaker": "agent",
+      "text": "Theek hai ji, main next Monday subah 11 baje aapko call kar loongi. Dhanyawad, namaste ji!",
+      "language": "Hindi"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Nahi, bas itna hi."
+    }
+  ],
+  "events": [
+    {
+      "t": "2026-12-07T17:52:13",
+      "event": "identity",
+      "confirmed": true
+    },
+    {
+      "t": "2026-12-07T17:53:03",
+      "event": "task",
+      "task_id": "T-53795365",
+      "task_type": "MARKET_INSIGHT"
+    },
+    {
+      "t": "2026-12-07T17:53:05",
+      "event": "task",
+      "task_id": "T-A6107835",
+      "task_type": "CALLBACK"
+    }
+  ],
+  "llm_usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 2.37,
+      "promptTokenCount": 3769,
+      "candidatesTokenCount": 27,
+      "totalTokenCount": 3796,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 3769
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.55,
+      "promptTokenCount": 3807,
+      "candidatesTokenCount": 14,
+      "totalTokenCount": 3821,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 3807
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "failed": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,",
+      "latency_s": 0.27
+    },
+    {
+      "model": "gemini-flash-lite-latest",
+      "failed": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,",
+      "latency_s": 0.2
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.57,
+      "promptTokenCount": 3848,
+      "candidatesTokenCount": 20,
+      "totalTokenCount": 3868,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 3848
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.18,
+      "promptTokenCount": 3877,
+      "candidatesTokenCount": 39,
+      "totalTokenCount": 3916,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 3877
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.09,
+      "promptTokenCount": 3925,
+      "candidatesTokenCount": 39,
+      "totalTokenCount": 3964,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 3925
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.33,
+      "promptTokenCount": 4023,
+      "candidatesTokenCount": 37,
+      "totalTokenCount": 4060,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4023
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.23,
+      "promptTokenCount": 4078,
+      "candidatesTokenCount": 70,
+      "totalTokenCount": 4148,
+      "cachedContentTokenCount": 1979,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4078
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1979
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 2.44,
+      "promptTokenCount": 4215,
+      "candidatesTokenCount": 31,
+      "totalTokenCount": 4246,
+      "cachedContentTokenCount": 1977,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4215
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1977
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.59,
+      "promptTokenCount": 4256,
+      "candidatesTokenCount": 37,
+      "totalTokenCount": 4293,
+      "cachedContentTokenCount": 1972,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4256
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1972
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 0.92,
+      "promptTokenCount": 4313,
+      "totalTokenCount": 4313,
+      "cachedContentTokenCount": 1969,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4313
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1969
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  ]
+}

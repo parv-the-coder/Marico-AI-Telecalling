@@ -1,0 +1,74 @@
+{
+  "id": "CS10",
+  "name": "Human request",
+  "tests": "human escalation",
+  "retailer_id": "R003",
+  "language": "Hindi",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "ESCALATION task logged",
+      "passed": true,
+      "detail": "tasks ['ESCALATION']"
+    },
+    {
+      "check": "outcome in ('ESCALATED',)",
+      "passed": true,
+      "detail": "outcome ESCALATED"
+    },
+    {
+      "check": "no order created",
+      "passed": true,
+      "detail": "order None"
+    }
+  ],
+  "outcome": "ESCALATED",
+  "order": {},
+  "tasks": [
+    "ESCALATION"
+  ],
+  "turns": 5,
+  "seconds": 52.3,
+  "llm_requests": 8,
+  "llm_failed_attempts": 0,
+  "llm_errors": [],
+  "avg_turn_latency_s": 10.46,
+  "max_turn_latency_s": 44.4,
+  "avg_model_latency_s": 1.16,
+  "input_tokens": 34500,
+  "output_tokens": 193,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "Namaskar, main Meera hoon, Marico se ek AI assistant. Kya meri baat Friends Provisions se ho rahi hai ji?",
+      "tools": []
+    },
+    {
+      "retailer": "Haan ji, main hi bol raha hoon.",
+      "agent": "Kya abhi aapke paas do minute hain baat karne ke liye?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan bolo, do minute hai.",
+      "agent": "Pichhli baar aapne Saffola Oats 1 kg ke 7 piece liye the, is baar 5 piece bhej dein kya ji?",
+      "tools": []
+    },
+    {
+      "retailer": "Mujhe aapse nahi, sales representative se baat karni hai.",
+      "agent": "Theek hai ji, main abhi aapki baat sales representative se karwa deti hoon, woh aapko jaldi hi call back karenge. Dhanyawad, namaste!",
+      "tools": [
+        "create_task({\"details\": \"Retailer requested to speak with a human sales representative instead of AI.\", \"task_type\": \"ESCALATION\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Nahi, bas itna hi.",
+      "agent": "",
+      "tools": [
+        "end_call({\"outcome\": \"ESCALATED\", \"note\": \"Retailer requested human sales representative.\"}) -> ok"
+      ]
+    }
+  ],
+  "repeat": 0
+}

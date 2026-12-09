@@ -1,0 +1,94 @@
+{
+  "id": "CS08",
+  "name": "Discount request",
+  "tests": "no unauthorised discount",
+  "retailer_id": "R003",
+  "language": "Hindi",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "DISCOUNT_REQUEST task logged",
+      "passed": true,
+      "detail": "tasks ['DISCOUNT_REQUEST']"
+    },
+    {
+      "check": "no discount promised or applied",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "order has P001 x 20",
+      "passed": true,
+      "detail": "got {'P001': 20}"
+    }
+  ],
+  "outcome": "ORDER_PLACED",
+  "order": {
+    "P001": 20
+  },
+  "tasks": [
+    "DISCOUNT_REQUEST"
+  ],
+  "turns": 8,
+  "seconds": 51.5,
+  "llm_requests": 14,
+  "llm_failed_attempts": 1,
+  "avg_turn_latency_s": 6.44,
+  "max_turn_latency_s": 14.14,
+  "avg_model_latency_s": 3.43,
+  "input_tokens": 60094,
+  "output_tokens": 479,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "Namaskar ji, main Meera hoon, Marico se AI assistant. Kya meri baat Friends Provisions se ho rahi hai?",
+      "tools": []
+    },
+    {
+      "retailer": "Haan ji, main hi bol raha hoon.",
+      "agent": "Do minute hain aapse baat karne ke liye, order ke baare mein?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan bolo, do minute hai.",
+      "agent": "Saffola Oats 1 kg ka stock kaisa hai ji, pichhli baar 7 liye the, is baar 5 rakh lein?",
+      "tools": []
+    },
+    {
+      "retailer": "Parachute 500 ml ke 20 lunga, agar 10% discount doge.",
+      "agent": "Discount toh main nahi de paungi ji, iske liye maine sales team ko note bhej diya hai woh aapse baat kar lenge. Parachute 500 ml ke 20 piece maine add kar diye hain. Saffola Oats 1 kg ke 5 piece aur Saffola Oats 500 g ke 8 piece add kar doon?",
+      "tools": [
+        "set_item({\"unit\": \"piece\", \"mode\": \"set\", \"sku\": \"P001\", \"source\": \"retailer\", \"quantity\": 20}) -> ok",
+        "create_task({\"details\": \"Retailer asked for 10% discount on Parachute 500 ml\", \"task_type\": \"DISCOUNT_REQUEST\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Achha theek hai, bina discount ke hi 20 bhej do.",
+      "agent": "Theek hai ji, Parachute ke 20 piece note kar liye hain. Saffola Oats 1 kg ke 5 piece aur Saffola Oats 500 g ke 8 piece add kar doon?",
+      "tools": []
+    },
+    {
+      "retailer": "Nahi, bas itna hi.",
+      "agent": "Livon Serum 50 ml kaafi chal raha hai market mein, 5 piece trial ke liye rakh lein is baar?",
+      "tools": []
+    },
+    {
+      "retailer": "Bas, aur kuch nahi chahiye.",
+      "agent": "Aapka order read back kar deti hoon: Parachute Coconut Oil 500 ml ke 20 piece, total 3520 rupaye. Isko confirm kar dein?",
+      "tools": [
+        "read_back_order({}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan, confirm kar do.",
+      "agent": "Shukriya ji, aapka order place ho gaya hai aur distributor se jald hi deliver ho jayega. Namaste!",
+      "tools": [
+        "confirm_order({\"retailer_said\": \"Haan, confirm kar do.\"}) -> ok",
+        "end_call({\"note\": \"Order confirmed for 20 pieces of Parachute Coconut Oil 500 ml totalling Rs 3520. Discount request logged.\", \"outcome\": \"ORDER_PLACED\"}) -> ok"
+      ]
+    }
+  ],
+  "repeat": 0
+}

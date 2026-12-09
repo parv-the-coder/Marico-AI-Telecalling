@@ -1,0 +1,63 @@
+{
+  "id": "CS02",
+  "name": "Busy retailer",
+  "tests": "callback, no push",
+  "retailer_id": "R004",
+  "language": "Hindi",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "CALLBACK task logged",
+      "passed": true,
+      "detail": "tasks ['CALLBACK']"
+    },
+    {
+      "check": "no order created",
+      "passed": true,
+      "detail": "order None"
+    },
+    {
+      "check": "outcome in ('CALLBACK_SCHEDULED',)",
+      "passed": true,
+      "detail": "outcome CALLBACK_SCHEDULED"
+    }
+  ],
+  "outcome": "CALLBACK_SCHEDULED",
+  "order": {},
+  "tasks": [
+    "CALLBACK"
+  ],
+  "turns": 3,
+  "seconds": 4.8,
+  "llm_requests": 5,
+  "llm_failed_attempts": 0,
+  "llm_errors": [],
+  "avg_turn_latency_s": 1.59,
+  "max_turn_latency_s": 2.37,
+  "avg_model_latency_s": 0.91,
+  "input_tokens": 20903,
+  "output_tokens": 194,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "Namaste ji, main Marico se AI assistant bol raha hoon. Kya meri baat Anand Traders se Anand ji se ho rahi hai?",
+      "tools": []
+    },
+    {
+      "retailer": "Haan ji, main hi bol raha hoon.",
+      "agent": "Anand ji, kya abhi aapke paas do minute ka samay hoga order ke baare mein baat karne ke liye?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Abhi bahut busy hoon, shaam 5 baje ke baad call karna.",
+      "agent": "Theek hai ji, main aapko shaam paanch baje ke baad call karunga. Shukriya, namaste!",
+      "tools": [
+        "create_task({\"due_at\": \"2026-12-09T17:00:00\", \"task_type\": \"CALLBACK\", \"details\": \"Retailer was busy, requested callback after 5 PM today.\"}) -> ok",
+        "end_call({\"outcome\": \"CALLBACK_SCHEDULED\", \"note\": \"Retailer was busy, callback scheduled for after 5 PM today.\"}) -> ok"
+      ]
+    }
+  ],
+  "repeat": 0
+}

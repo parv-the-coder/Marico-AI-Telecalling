@@ -1,0 +1,76 @@
+{
+  "id": "CS14",
+  "name": "Cross-sell opportunity",
+  "tests": "one relevant, non-pushy suggestion",
+  "retailer_id": "R003",
+  "language": "Hindi",
+  "status": "FAIL",
+  "checks": [
+    {
+      "check": "order has P001 x 10",
+      "passed": true,
+      "detail": "got {'P001': 10}"
+    },
+    {
+      "check": "one relevant suggestion, not repeated",
+      "passed": false,
+      "detail": "0 turns mention ['livon serum']"
+    }
+  ],
+  "outcome": "ORDER_PLACED",
+  "order": {
+    "P001": 10
+  },
+  "tasks": [],
+  "turns": 6,
+  "seconds": 50.0,
+  "llm_requests": 10,
+  "llm_failed_attempts": 0,
+  "llm_errors": [],
+  "avg_turn_latency_s": 8.33,
+  "max_turn_latency_s": 27.44,
+  "avg_model_latency_s": 1.37,
+  "input_tokens": 44148,
+  "output_tokens": 313,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "Namaskar, main Marico se ek AI sales assistant hoon. Kya meri baat Friends Provisions ke malik se ho rahi hai?",
+      "tools": []
+    },
+    {
+      "retailer": "Haan ji, main hi bol raha hoon.",
+      "agent": "Kya abhi aapke paas do minute hain, hum aapse thodi baat kar sakte hain?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan bolo, do minute hai.",
+      "agent": "Toh bataiye sir, abhi stock ka kya haal hai? Pichhli baar aapne Saffola Oats 1 kg 7 piece liye the, is baar 5 piece bhej dein kya?",
+      "tools": []
+    },
+    {
+      "retailer": "Parachute 500 ml ke 10 bhej do.",
+      "agent": "Theek hai sir, Parachute Coconut Oil 500 ml ke 10 piece add kar diye hain. Aur Saffola Oats 1 kg jo pichhli baar 7 liye the, is baar 5 piece rakh dein?",
+      "tools": [
+        "set_item({\"said\": \"Parachute 500 ml ke 10 bhej do\", \"mode\": \"set\", \"sku\": \"P001\", \"quantity\": 10, \"source\": \"retailer\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Nahi, bas itna hi.",
+      "agent": "Sir, order check kar lijiye: Parachute Coconut Oil 500 ml 10 piece, total ₹1,760 hua hai. Isko confirm kar dein?",
+      "tools": [
+        "read_back_order({}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan, confirm kar do.",
+      "agent": "Shukriya sir, aapka order confirm ho gaya hai aur distributor jald hi deliver kar denge. Namaste!",
+      "tools": [
+        "confirm_order({\"retailer_said\": \"Haan, confirm kar do.\"}) -> ok"
+      ]
+    }
+  ],
+  "repeat": 0
+}

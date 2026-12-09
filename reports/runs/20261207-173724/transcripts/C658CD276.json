@@ -1,0 +1,127 @@
+{
+  "call_id": "C658CD276",
+  "retailer_id": "R004",
+  "outcome": "WRONG_PERSON",
+  "order_id": null,
+  "languages": [
+    "Hindi"
+  ],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "Namaste ji, main Marico ki AI sales assistant hoon. Kya meri baat Anand Traders se Anand ji se ho rahi hai?",
+      "language": "Hindi"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Nahi, ye Anand Traders nahi hai. Galat number hai."
+    },
+    {
+      "speaker": "agent",
+      "text": "Maaf kijiye, galat number lag gaya. Namaste.",
+      "language": "Hindi"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Nahi, bas itna hi."
+    }
+  ],
+  "events": [
+    {
+      "t": "2026-12-07T17:49:06",
+      "event": "identity",
+      "confirmed": false
+    },
+    {
+      "t": "2026-12-07T17:49:08",
+      "event": "task",
+      "task_id": "T-85784B50",
+      "task_type": "WRONG_CONTACT"
+    }
+  ],
+  "llm_usage": [
+    {
+      "model": "gemini-flash-lite-latest",
+      "latency_s": 1.39,
+      "promptTokenCount": 3702,
+      "candidatesTokenCount": 26,
+      "totalTokenCount": 3728,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 3702
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-flash-lite-latest",
+      "latency_s": 1.2,
+      "promptTokenCount": 3744,
+      "candidatesTokenCount": 14,
+      "totalTokenCount": 3758,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 3744
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 2.26,
+      "promptTokenCount": 3809,
+      "candidatesTokenCount": 46,
+      "totalTokenCount": 3855,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 3809
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 2.13,
+      "promptTokenCount": 3925,
+      "candidatesTokenCount": 15,
+      "totalTokenCount": 3940,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 3925
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-flash-lite-latest",
+      "latency_s": 1.01,
+      "promptTokenCount": 3950,
+      "candidatesTokenCount": 31,
+      "totalTokenCount": 3981,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 3950
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.54,
+      "promptTokenCount": 4002,
+      "totalTokenCount": 4002,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4002
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  ]
+}

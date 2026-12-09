@@ -1,0 +1,73 @@
+{
+  "id": "CS16",
+  "name": "Callback not consented",
+  "tests": "do-not-call respected",
+  "retailer_id": "R003",
+  "language": "Hindi",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "do-not-call flag set",
+      "passed": true,
+      "detail": "flag=True"
+    },
+    {
+      "check": "outcome in ('DO_NOT_CALL',)",
+      "passed": true,
+      "detail": "outcome DO_NOT_CALL"
+    },
+    {
+      "check": "no order created",
+      "passed": true,
+      "detail": "order None"
+    }
+  ],
+  "outcome": "DO_NOT_CALL",
+  "order": {},
+  "tasks": [
+    "DO_NOT_CALL"
+  ],
+  "turns": 5,
+  "seconds": 52.7,
+  "llm_requests": 8,
+  "llm_failed_attempts": 2,
+  "avg_turn_latency_s": 10.55,
+  "max_turn_latency_s": 44.36,
+  "avg_model_latency_s": 2.05,
+  "input_tokens": 31438,
+  "output_tokens": 189,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "Namaskar ji, main Meera hoon, Marico ki AI assistant. Kya meri baat Friends Provisions se ho rahi hai?",
+      "tools": []
+    },
+    {
+      "retailer": "Haan ji, main hi bol raha hoon.",
+      "agent": "Kya abhi aapke paas do minute hain order ke baare mein baat karne ke liye?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan bolo, do minute hai.",
+      "agent": "Badhiya ji. Saffola Oats 1 kg ka stock kaisa chal raha hai? Pichhli baar aapne 7 liye the, is baar 5 rakh lein kya?",
+      "tools": []
+    },
+    {
+      "retailer": "Mujhe dobara call mat karna, please.",
+      "agent": "Maaf kijiye ga ji, hum aapko dubara call nahi karenge. Alvida ji.",
+      "tools": [
+        "create_task({\"task_type\": \"DO_NOT_CALL\", \"details\": \"Retailer asked not to be called again.\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Nahi, bas itna hi.",
+      "agent": "",
+      "tools": [
+        "end_call({\"outcome\": \"DO_NOT_CALL\", \"note\": \"Retailer requested not to be called again.\"}) -> ok"
+      ]
+    }
+  ],
+  "repeat": 0
+}

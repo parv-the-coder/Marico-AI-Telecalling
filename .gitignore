@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.db
+# the combined evaluation run is shown in the dashboard: keep its database
+!reports/runs/combined-*/calls.db
+data/transcripts/
+.github/modernize/
+# the challenge brief is not part of the submission
+Marico_Candidate_Challenge*.docx

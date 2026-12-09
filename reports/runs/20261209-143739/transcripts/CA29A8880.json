@@ -1,0 +1,367 @@
+{
+  "call_id": "CA29A8880",
+  "retailer_id": "R011",
+  "outcome": "NO_ORDER_INSIGHT",
+  "order_id": null,
+  "languages": [
+    "Tamil"
+  ],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "வணக்கம், நான் மேரிகோவின் AI விற்பனை உதவியாளர். கணேஷ் டிரேடர்ஸ் பேசுறீங்களா?",
+      "language": "Tamil"
+    },
+    {
+      "speaker": "retailer",
+      "text": "ஆமா, நான் தான் பேசுறேன்."
+    },
+    {
+      "speaker": "agent",
+      "text": "உங்களோட பேசுறதுக்கு இப்போ ரெண்டு நிமிஷம் நேரம் இருக்கா சார்?",
+      "language": "Tamil"
+    },
+    {
+      "speaker": "retailer",
+      "text": "சரி, சொல்லுங்க."
+    },
+    {
+      "speaker": "agent",
+      "text": "போன தடவை பாராசூட் அட்வான்ஸ்டு ஜாஸ்மின் 200 ml 17 பீஸ் எடுத்தீங்க, இப்போ 8 பீஸ் வைக்கலாமா சார்?",
+      "language": "Tamil"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Parachute Aloe Vera 200 ml 10 அனுப்புங்க."
+    },
+    {
+      "speaker": "agent",
+      "text": "சார், பாராசூட் அட்வான்ஸ்டு அலோ வேரா 200 ml இப்போ கையிருப்பில் இல்ல, பாராசூட் அட்வான்ஸ்டு ஜாஸ்மின் 200 ml பார்க்கலாமா?",
+      "language": "Tamil"
+    },
+    {
+      "speaker": "retailer",
+      "text": "சரி, அது வேண்டாம்."
+    },
+    {
+      "speaker": "agent",
+      "text": "சரி சார், சஃபோலா மசாலா ஓட்ஸ் 40 g போன தடவை 21 எடுத்தீங்க, இப்போ 7 பீஸ் வைக்கலாமா?",
+      "language": "Tamil"
+    },
+    {
+      "speaker": "retailer",
+      "text": "இல்ல, அவ்வளவு தான்."
+    },
+    {
+      "speaker": "agent",
+      "text": "வேற ஏதாவது பொருட்கள் வேணுமா சார், லிவோன் சீரம் 50 ml அல்லது பாராசூட் கோகனட் ஆயில் 1 லிட்டர் ஏதாவது பார்க்கலாமா?",
+      "language": "Tamil"
+    },
+    {
+      "speaker": "retailer",
+      "text": "வேற எதுவும் வேண்டாம்."
+    },
+    {
+      "speaker": "agent",
+      "text": "சரி சார், உங்க நேரம் கொடுத்ததுக்கு ரொம்ப நன்றி. அடுத்த முறை டெலிவரி பண்ணும்போது பார்த்துக்கலாம். வணக்கம்.",
+      "language": "Tamil"
+    },
+    {
+      "speaker": "retailer",
+      "text": "சரி."
+    },
+    {
+      "speaker": "agent",
+      "text": "வணக்கம் சார், நல்லபடியா கடையை பாத்துக்கோங்க.",
+      "language": "Tamil"
+    }
+  ],
+  "events": [
+    {
+      "t": "2026-12-09T14:46:53",
+      "event": "identity",
+      "confirmed": true
+    },
+    {
+      "t": "2026-12-09T14:46:57",
+      "event": "find_product",
+      "query": "Parachute Advansed Aloe Vera",
+      "pack_size": "200 ml",
+      "status": "matched"
+    },
+    {
+      "t": "2026-12-09T14:47:47",
+      "event": "task",
+      "task_id": "T-127B1E4D",
+      "task_type": "MARKET_INSIGHT"
+    }
+  ],
+  "llm_usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.04,
+      "promptTokenCount": 4166,
+      "candidatesTokenCount": 25,
+      "totalTokenCount": 4191,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4166
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 0.97,
+      "promptTokenCount": 4202,
+      "candidatesTokenCount": 14,
+      "totalTokenCount": 4216,
+      "cachedContentTokenCount": 2007,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4202
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 2007
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.14,
+      "promptTokenCount": 4243,
+      "candidatesTokenCount": 19,
+      "totalTokenCount": 4262,
+      "cachedContentTokenCount": 2003,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4243
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 2003
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.06,
+      "promptTokenCount": 4270,
+      "candidatesTokenCount": 42,
+      "totalTokenCount": 4312,
+      "cachedContentTokenCount": 1997,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4270
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1997
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 0.85,
+      "promptTokenCount": 4330,
+      "candidatesTokenCount": 33,
+      "totalTokenCount": 4363,
+      "cachedContentTokenCount": 1993,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4330
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1993
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 0.94,
+      "promptTokenCount": 4469,
+      "candidatesTokenCount": 49,
+      "totalTokenCount": 4518,
+      "cachedContentTokenCount": 1990,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4469
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1990
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.08,
+      "promptTokenCount": 4525,
+      "candidatesTokenCount": 36,
+      "totalTokenCount": 4561,
+      "cachedContentTokenCount": 1986,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4525
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1986
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.04,
+      "promptTokenCount": 4570,
+      "candidatesTokenCount": 12,
+      "totalTokenCount": 4582,
+      "cachedContentTokenCount": 1981,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4570
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1981
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.06,
+      "promptTokenCount": 4604,
+      "candidatesTokenCount": 38,
+      "totalTokenCount": 4642,
+      "cachedContentTokenCount": 1977,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4604
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1977
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.04,
+      "promptTokenCount": 4649,
+      "candidatesTokenCount": 24,
+      "totalTokenCount": 4673,
+      "cachedContentTokenCount": 1973,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4649
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1973
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 0.93,
+      "promptTokenCount": 4677,
+      "candidatesTokenCount": 36,
+      "totalTokenCount": 4713,
+      "cachedContentTokenCount": 1969,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4677
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1969
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.05,
+      "promptTokenCount": 4772,
+      "candidatesTokenCount": 34,
+      "totalTokenCount": 4806,
+      "cachedContentTokenCount": 1966,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4772
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1966
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 0.94,
+      "promptTokenCount": 4829,
+      "candidatesTokenCount": 15,
+      "totalTokenCount": 4844,
+      "cachedContentTokenCount": 1963,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4829
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1963
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  ]
+}

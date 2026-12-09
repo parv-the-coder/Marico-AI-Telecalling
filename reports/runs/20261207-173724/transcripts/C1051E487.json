@@ -1,0 +1,190 @@
+{
+  "call_id": "C1051E487",
+  "retailer_id": "R004",
+  "outcome": "NO_ORDER_INSIGHT",
+  "order_id": null,
+  "languages": [
+    "Hindi"
+  ],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "Namaskar ji, main Marico se ek AI sales assistant hoon. Kya meri baat Anand Traders ke owner se ho rahi hai?",
+      "language": "Hindi"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Haan ji, main hi bol raha hoon."
+    },
+    {
+      "speaker": "agent",
+      "text": "Anand ji, do minute the aapke paas order ke liye?",
+      "language": "Hindi"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Haan bolo, do minute hai."
+    },
+    {
+      "speaker": "agent",
+      "text": "Bhaiya, stock ka kya haal hai? Pichhli baar aapne Livon Serum 50 ml 18 liye the, is baar 10 le lein kya?",
+      "language": "Hindi"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Nahi, abhi kuch nahi chahiye."
+    },
+    {
+      "speaker": "agent",
+      "text": "Theek hai ji, koi baat nahi. Main agli baar phone karungi. Shukriya, namaste!",
+      "language": "Hindi"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Nahi, bas itna hi."
+    }
+  ],
+  "events": [
+    {
+      "t": "2026-12-07T17:44:01",
+      "event": "identity",
+      "confirmed": true
+    },
+    {
+      "t": "2026-12-07T17:44:06",
+      "event": "task",
+      "task_id": "T-045961D8",
+      "task_type": "MARKET_INSIGHT"
+    }
+  ],
+  "llm_usage": [
+    {
+      "model": "gemini-flash-lite-latest",
+      "latency_s": 2.03,
+      "promptTokenCount": 3702,
+      "candidatesTokenCount": 26,
+      "totalTokenCount": 3728,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 3702
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-flash-lite-latest",
+      "latency_s": 6.25,
+      "promptTokenCount": 3739,
+      "candidatesTokenCount": 15,
+      "totalTokenCount": 3754,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 3739
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.34,
+      "promptTokenCount": 3780,
+      "candidatesTokenCount": 15,
+      "totalTokenCount": 3795,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 3780
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.6,
+      "promptTokenCount": 3804,
+      "candidatesTokenCount": 40,
+      "totalTokenCount": 3844,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 3804
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.24,
+      "promptTokenCount": 3855,
+      "candidatesTokenCount": 40,
+      "totalTokenCount": 3895,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 3855
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "failed": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,",
+      "latency_s": 0.2
+    },
+    {
+      "model": "gemini-flash-lite-latest",
+      "failed": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,",
+      "latency_s": 0.36
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 2.74,
+      "promptTokenCount": 3954,
+      "candidatesTokenCount": 23,
+      "totalTokenCount": 3977,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 3954
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.12,
+      "promptTokenCount": 3986,
+      "candidatesTokenCount": 37,
+      "totalTokenCount": 4023,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 3986
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.46,
+      "promptTokenCount": 4046,
+      "totalTokenCount": 4046,
+      "cachedContentTokenCount": 1974,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4046
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1974
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  ]
+}

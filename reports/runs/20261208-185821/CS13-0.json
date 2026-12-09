@@ -1,0 +1,81 @@
+{
+  "id": "CS13",
+  "name": "Stock constraint",
+  "tests": "never exceed stock",
+  "retailer_id": "R002",
+  "language": "Hindi",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "order has P008 x 6",
+      "passed": true,
+      "detail": "got {'P008': 6}"
+    }
+  ],
+  "outcome": "ORDER_PLACED",
+  "order": {
+    "P008": 6
+  },
+  "tasks": [],
+  "turns": 7,
+  "seconds": 60.0,
+  "llm_requests": 13,
+  "llm_failed_attempts": 1,
+  "llm_errors": [
+    "HTTP 503 {\n  \"error\": {\n    \"code\": 503,"
+  ],
+  "avg_turn_latency_s": 8.57,
+  "max_turn_latency_s": 9.96,
+  "avg_model_latency_s": 1.86,
+  "input_tokens": 57805,
+  "output_tokens": 403,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "Namaste ji, main Marico ki AI sales assistant hoon. Kya meri baat Modern Kirana Store se ho rahi hai?",
+      "tools": []
+    },
+    {
+      "retailer": "Haan ji, main hi bol raha hoon.",
+      "agent": "Kya abhi aapse do minute baat ho sakti hai naye order ke liye?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan bolo, do minute hai.",
+      "agent": "Pichhli baar aapne Saffola Active 1 litre do piece liye the, is baar chaar piece bhej doon?",
+      "tools": []
+    },
+    {
+      "retailer": "Saffola Active 1 litre ke 10 bhej do.",
+      "agent": "Saffola Active 1 litre abhi sirf 6 piece available hain stock mein, kya main wo 6 piece add kar doon?",
+      "tools": [
+        "set_item({\"quantity\": 10, \"said\": \"Saffola Active 1 litre ke 10 bhej do\", \"mode\": \"set\", \"sku\": \"P008\", \"source\": \"retailer\", \"unit\": \"piece\"}) -> insufficient_stock"
+      ]
+    },
+    {
+      "retailer": "Theek hai, jitna hai utna bhej do.",
+      "agent": "Aur pichhli baar aapne Set Wet Deodorant 150 ml teen piece liye the, is baar chhe piece le lein?",
+      "tools": [
+        "set_item({\"said\": \"Theek hai, jitna hai utna bhej do\", \"mode\": \"set\", \"unit\": \"piece\", \"source\": \"retailer\", \"quantity\": 6, \"sku\": \"P008\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Nahi, bas itna hi.",
+      "agent": "Aapka order check kar leti hoon. Saffola Active 1 litre 6 piece, total value Rs 936 hui hai. Kya ise confirm kar doon?",
+      "tools": [
+        "read_back_order({}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan, confirm kar do.",
+      "agent": "Aapka order place ho gaya hai, distributor jald hi deliver kar denge. Shukriya ji!",
+      "tools": [
+        "confirm_order({\"retailer_said\": \"Haan, confirm kar do.\"}) -> ok",
+        "end_call({\"outcome\": \"ORDER_PLACED\", \"note\": \"Order placed successfully for Saffola Active 1 litre 6 pieces.\"}) -> ok"
+      ]
+    }
+  ],
+  "repeat": 0
+}

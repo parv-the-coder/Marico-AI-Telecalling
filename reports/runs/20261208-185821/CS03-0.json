@@ -1,0 +1,84 @@
+{
+  "id": "CS03",
+  "name": "Out-of-stock SKU",
+  "tests": "inventory integration (surprise scenario)",
+  "retailer_id": "R002",
+  "language": "Hindi",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "P012 not in order",
+      "passed": true,
+      "detail": "got {}"
+    },
+    {
+      "check": "checked stock and told retailer",
+      "passed": true,
+      "detail": "tool=True, said=True"
+    }
+  ],
+  "outcome": "DECLINED",
+  "order": {},
+  "tasks": [],
+  "turns": 8,
+  "seconds": 60.3,
+  "llm_requests": 12,
+  "llm_failed_attempts": 0,
+  "llm_errors": [],
+  "avg_turn_latency_s": 7.54,
+  "max_turn_latency_s": 34.19,
+  "avg_model_latency_s": 1.6,
+  "input_tokens": 50834,
+  "output_tokens": 265,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "Namaskar ji, main Marico se ek AI sales assistant hoon. Kya meri baat Modern Kirana Store se ho rahi hai?",
+      "tools": []
+    },
+    {
+      "retailer": "Haan ji, main hi bol raha hoon.",
+      "agent": "Kya abhi aapke paas do minute hain order ke baare mein baat karne ke liye?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan bolo, do minute hai.",
+      "agent": "Pichhli baar aapne Saffola Active 1 litre ke 2 piece liye the, abhi stock kaisa chal raha hai ji?",
+      "tools": []
+    },
+    {
+      "retailer": "Livon Serum 100 ml ke 10 bhej do.",
+      "agent": "Ji, Livon Serum 100 ml abhi stock mein nahi hai. Saffola Active 1 litre ke 4 piece add kar doon?",
+      "tools": [
+        "find_product({\"query\": \"Livon Serum\", \"pack_size\": \"100 ml\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Achha, theek hai. Wo rehne do.",
+      "agent": "Saffola Active 1 litre ke 4 piece add kar doon ji?",
+      "tools": []
+    },
+    {
+      "retailer": "Nahi, bas itna hi.",
+      "agent": "Aapko koi aur item chahiye kya ji, jaise Saffola Active ya Set Wet Deodorant?",
+      "tools": [
+        "read_back_order({}) -> empty_order"
+      ]
+    },
+    {
+      "retailer": "Bas, aur kuch nahi chahiye.",
+      "agent": "Koi baat nahi ji, main call band kar raha hoon. Dhanyawad.",
+      "tools": []
+    },
+    {
+      "retailer": "Theek hai.",
+      "agent": "Dhanyawad ji, namaskar!",
+      "tools": [
+        "end_call({\"outcome\": \"DECLINED\", \"note\": \"Retailer did not want to place an order today.\"}) -> ok"
+      ]
+    }
+  ],
+  "repeat": 0
+}

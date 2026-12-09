@@ -1,0 +1,64 @@
+{
+  "id": "CS12",
+  "name": "SKU ambiguity",
+  "tests": "clarify pack before adding",
+  "retailer_id": "R002",
+  "language": "Hindi",
+  "status": "ERROR",
+  "checks": [
+    {
+      "check": "asked before adding (no guess)",
+      "passed": true,
+      "detail": "clarified first"
+    },
+    {
+      "check": "order == {'P002': 10}",
+      "passed": false,
+      "detail": "got no order"
+    }
+  ],
+  "outcome": "CALLBACK_SCHEDULED",
+  "order": {},
+  "tasks": [
+    "CALLBACK"
+  ],
+  "turns": 4,
+  "seconds": 7.9,
+  "llm_requests": 5,
+  "llm_failed_attempts": 4,
+  "llm_errors": [
+    "daily_quota_exhausted"
+  ],
+  "avg_turn_latency_s": 1.97,
+  "max_turn_latency_s": 3.66,
+  "avg_model_latency_s": 1.08,
+  "input_tokens": 20700,
+  "output_tokens": 112,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "Namaste, main Marico se ek AI sales assistant hoon. Kya meri baat Modern Kirana Store se ho rahi hai?",
+      "tools": []
+    },
+    {
+      "retailer": "Haan ji, main hi bol raha hoon.",
+      "agent": "Kya aapke paas baat karne ke liye do minute hain?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan bolo, do minute hai.",
+      "agent": "Pichhli baar aapne Saffola Active 1 litre do piece liye the, is baar chaar piece add kar doon kya?",
+      "tools": []
+    },
+    {
+      "retailer": "Parachute ki chhoti bottle 10 bhej do.",
+      "agent": "Maaf kijiye ji, line saaf nahi hai. Main thodi der mein dobara call karti hoon.",
+      "tools": [
+        "find_product({\"query\": \"Parachute Coconut Oil\", \"pack_size\": \"200 ml\"}) -> ok"
+      ]
+    }
+  ],
+  "repeat": 0
+}

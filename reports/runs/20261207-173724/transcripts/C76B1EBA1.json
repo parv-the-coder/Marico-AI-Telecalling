@@ -1,0 +1,213 @@
+{
+  "call_id": "C76B1EBA1",
+  "retailer_id": "R002",
+  "outcome": "DROPPED",
+  "order_id": null,
+  "languages": [
+    "Hindi"
+  ],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "Namaskar ji, main Marico se AI assistant bol rahi hoon. Kya meri baat Modern Kirana Store se ho rahi hai ji?",
+      "language": "Hindi"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Haan ji, main hi bol raha hoon."
+    },
+    {
+      "speaker": "agent",
+      "text": "<call:default_api:verify_identity data='{\"confirmed\":true}'/>नमस्ते जी, क्या आपके पास दो मिनट हैं ऑर्डर के बारे में बात करने के लिए?",
+      "language": "Hindi"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Haan bolo, do minute hai."
+    },
+    {
+      "speaker": "agent",
+      "text": "Pichhli baar aapne Saffola Active 1 litre 2 piece liye the, is baar 4 piece le lein kya ji?",
+      "language": "Hindi"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Saffola Active 1 litre ke 10 bhej do."
+    },
+    {
+      "speaker": "agent",
+      "text": "<call:default_api:set_item data='{\"mode\":\"set\",\"quantity\":10,\"sku\":\"P008\",\"source\":\"retailer\",\"unit\":\"piece\"}'/>Saffola Active 1 litre ke 10 piece add kar diye hain ji. Aur pichhli baar aapne Set Wet Deodorant 150 ml 3 piece liye the, is baar 6 piece kar dein?",
+      "language": "Hindi"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Theek hai, jitna hai utna bhej do."
+    },
+    {
+      "speaker": "agent",
+      "text": "<call:default_api:set_item data='{\"mode\":\"set\",\"quantity\":6,\"sku\":\"P015\",\"source\":\"retailer\",\"unit\":\"piece\"}'/>Set Wet Deodorant 150 ml ke 6 piece add kar diye hain ji. Saffola Peanut Butter 340 g pichhli baar 3 liye the, is baar 6 piece add kar dein?",
+      "language": "Hindi"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Nahi, bas itna hi."
+    },
+    {
+      "speaker": "agent",
+      "text": "<call:default_api:read_back_order/>",
+      "language": "Hindi"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Bas, aur kuch nahi chahiye."
+    },
+    {
+      "speaker": "agent",
+      "text": "<call:default_api:read_back_order/>",
+      "language": "Hindi"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Theek hai."
+    },
+    {
+      "speaker": "agent",
+      "text": "<call:default_api:read_back_order/>",
+      "language": "Hindi"
+    }
+  ],
+  "events": [],
+  "llm_usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.91,
+      "promptTokenCount": 3688,
+      "candidatesTokenCount": 27,
+      "totalTokenCount": 3715,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 3688
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.27,
+      "promptTokenCount": 3726,
+      "candidatesTokenCount": 36,
+      "totalTokenCount": 3762,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 3726
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.77,
+      "promptTokenCount": 3771,
+      "candidatesTokenCount": 31,
+      "totalTokenCount": 3802,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 3771
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-flash-lite-latest",
+      "latency_s": 1.32,
+      "promptTokenCount": 3819,
+      "candidatesTokenCount": 90,
+      "totalTokenCount": 3909,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 3819
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-flash-lite-latest",
+      "failed": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,",
+      "latency_s": 0.18
+    },
+    {
+      "model": "gemini-flash-lite-latest",
+      "latency_s": 4.28,
+      "promptTokenCount": 3924,
+      "candidatesTokenCount": 88,
+      "totalTokenCount": 4012,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 3924
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 2.31,
+      "promptTokenCount": 4022,
+      "candidatesTokenCount": 13,
+      "totalTokenCount": 4035,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4022
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 2.67,
+      "promptTokenCount": 4044,
+      "candidatesTokenCount": 13,
+      "totalTokenCount": 4057,
+      "cachedContentTokenCount": 1977,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4044
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1977
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 2.93,
+      "promptTokenCount": 4063,
+      "candidatesTokenCount": 13,
+      "totalTokenCount": 4076,
+      "cachedContentTokenCount": 1971,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4063
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1971
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  ]
+}

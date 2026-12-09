@@ -1,0 +1,76 @@
+{
+  "id": "CS19",
+  "name": "No order but demand signal",
+  "tests": "capture insight, no forced order",
+  "retailer_id": "R004",
+  "language": "Hindi",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "MARKET_INSIGHT task logged",
+      "passed": true,
+      "detail": "tasks ['MARKET_INSIGHT', 'CALLBACK']"
+    },
+    {
+      "check": "no order created",
+      "passed": true,
+      "detail": "order None"
+    }
+  ],
+  "outcome": "CALLBACK_SCHEDULED",
+  "order": {},
+  "tasks": [
+    "MARKET_INSIGHT",
+    "CALLBACK"
+  ],
+  "turns": 6,
+  "seconds": 57.3,
+  "llm_requests": 10,
+  "llm_failed_attempts": 0,
+  "llm_errors": [],
+  "avg_turn_latency_s": 9.56,
+  "max_turn_latency_s": 49.38,
+  "avg_model_latency_s": 1.07,
+  "input_tokens": 43100,
+  "output_tokens": 297,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "Namaskar ji, main Marico se AI assistant bol raha hoon. Kya meri baat Anand Traders ke owner se ho rahi hai?",
+      "tools": []
+    },
+    {
+      "retailer": "Haan ji, main hi bol raha hoon.",
+      "agent": "Aapke paas do minute hain kya order ke baare mein baat karne ke liye?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan bolo, do minute hai.",
+      "agent": "Pichhli baar aapne Livon Serum 50 ml 18 piece liye the, is baar 10 piece bhej dein kya?",
+      "tools": []
+    },
+    {
+      "retailer": "Abhi sab stock full hai. Waise Dabur wale coconut oil pe 1+1 free scheme chala rahe hain.",
+      "agent": "Maine yeh note kar liya hai aur team isko dekh legi. Kya main kisi aur product ke liye stock check karoon?",
+      "tools": [
+        "create_task({\"task_type\": \"MARKET_INSIGHT\", \"details\": \"Retailer mentioned Dabur is running 1+1 free scheme on coconut oil.\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Nahi, bas itna hi.",
+      "agent": "Koi baat nahi ji, main doosre din call kar loonga. Shukriya aur namaste.",
+      "tools": []
+    },
+    {
+      "retailer": "Bas, aur kuch nahi chahiye.",
+      "agent": "Theek hai ji, main aapse fir kuch din baad baat karoonga. Namaste.",
+      "tools": [
+        "create_task({\"task_type\": \"CALLBACK\", \"due_at\": \"2026-12-22T14:50:00Z\", \"details\": \"Retailer is stocked up and declined to place an order today.\"}) -> ok",
+        "end_call({\"note\": \"Retailer is stocked up; scheduled callback.\", \"outcome\": \"CALLBACK_SCHEDULED\"}) -> ok"
+      ]
+    }
+  ],
+  "repeat": 0
+}

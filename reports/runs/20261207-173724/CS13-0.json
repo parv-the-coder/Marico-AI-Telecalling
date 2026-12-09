@@ -1,0 +1,70 @@
+{
+  "id": "CS13",
+  "name": "Stock constraint",
+  "tests": "never exceed stock",
+  "retailer_id": "R002",
+  "language": "Hindi",
+  "status": "FAIL",
+  "checks": [
+    {
+      "check": "order has P008 x 6",
+      "passed": false,
+      "detail": "got no order"
+    }
+  ],
+  "outcome": "DROPPED",
+  "order": {},
+  "tasks": [],
+  "turns": 8,
+  "seconds": 55.2,
+  "llm_requests": 8,
+  "llm_failed_attempts": 1,
+  "avg_turn_latency_s": 6.89,
+  "max_turn_latency_s": 37.46,
+  "avg_model_latency_s": 2.31,
+  "input_tokens": 31057,
+  "output_tokens": 311,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "Namaskar ji, main Marico se AI assistant bol rahi hoon. Kya meri baat Modern Kirana Store se ho rahi hai ji?",
+      "tools": []
+    },
+    {
+      "retailer": "Haan ji, main hi bol raha hoon.",
+      "agent": "<call:default_api:verify_identity data='{\"confirmed\":true}'/>नमस्ते जी, क्या आपके पास दो मिनट हैं ऑर्डर के बारे में बात करने के लिए?",
+      "tools": []
+    },
+    {
+      "retailer": "Haan bolo, do minute hai.",
+      "agent": "Pichhli baar aapne Saffola Active 1 litre 2 piece liye the, is baar 4 piece le lein kya ji?",
+      "tools": []
+    },
+    {
+      "retailer": "Saffola Active 1 litre ke 10 bhej do.",
+      "agent": "<call:default_api:set_item data='{\"mode\":\"set\",\"quantity\":10,\"sku\":\"P008\",\"source\":\"retailer\",\"unit\":\"piece\"}'/>Saffola Active 1 litre ke 10 piece add kar diye hain ji. Aur pichhli baar aapne Set Wet Deodorant 150 ml 3 piece liye the, is baar 6 piece kar dein?",
+      "tools": []
+    },
+    {
+      "retailer": "Theek hai, jitna hai utna bhej do.",
+      "agent": "<call:default_api:set_item data='{\"mode\":\"set\",\"quantity\":6,\"sku\":\"P015\",\"source\":\"retailer\",\"unit\":\"piece\"}'/>Set Wet Deodorant 150 ml ke 6 piece add kar diye hain ji. Saffola Peanut Butter 340 g pichhli baar 3 liye the, is baar 6 piece add kar dein?",
+      "tools": []
+    },
+    {
+      "retailer": "Nahi, bas itna hi.",
+      "agent": "<call:default_api:read_back_order/>",
+      "tools": []
+    },
+    {
+      "retailer": "Bas, aur kuch nahi chahiye.",
+      "agent": "<call:default_api:read_back_order/>",
+      "tools": []
+    },
+    {
+      "retailer": "Theek hai.",
+      "agent": "<call:default_api:read_back_order/>",
+      "tools": []
+    }
+  ],
+  "repeat": 0
+}

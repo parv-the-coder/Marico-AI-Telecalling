@@ -1,0 +1,82 @@
+{
+  "id": "CS14",
+  "name": "Cross-sell opportunity",
+  "tests": "one relevant, non-pushy suggestion",
+  "retailer_id": "R003",
+  "language": "Hindi",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "order has P001 x 10",
+      "passed": true,
+      "detail": "got {'P001': 10}"
+    },
+    {
+      "check": "one relevant suggestion, not repeated",
+      "passed": true,
+      "detail": "1 turns mention ['livon serum']"
+    }
+  ],
+  "outcome": "ORDER_PLACED",
+  "order": {
+    "P001": 10
+  },
+  "tasks": [],
+  "turns": 7,
+  "seconds": 11.0,
+  "llm_requests": 11,
+  "llm_failed_attempts": 0,
+  "llm_errors": [],
+  "avg_turn_latency_s": 1.57,
+  "max_turn_latency_s": 2.14,
+  "avg_model_latency_s": 0.99,
+  "input_tokens": 49105,
+  "output_tokens": 337,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "Namaste ji, main Marico se ek AI sales assistant hoon. Kya meri baat Friends Provisions ke owner se ho rahi hai?",
+      "tools": []
+    },
+    {
+      "retailer": "Haan ji, main hi bol raha hoon.",
+      "agent": "Kya abhi aapke paas do minute hain baat karne ke liye?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan bolo, do minute hai.",
+      "agent": "Pichhli baar aapne Saffola Oats 1 kg ke 7 piece liye the, is baar 5 piece bhej dein kya?",
+      "tools": []
+    },
+    {
+      "retailer": "Parachute 500 ml ke 10 bhej do.",
+      "agent": "Theek hai ji, Parachute Coconut Oil 500 ml ke 10 piece add kar diye hain. Aur Saffola Oats 1 kg ke 5 piece bhi rakh lein?",
+      "tools": [
+        "set_item({\"source\": \"retailer\", \"quantity\": 10, \"mode\": \"set\", \"said\": \"Parachute 500 ml ke 10 bhej do\", \"sku\": \"P001\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Nahi, bas itna hi.",
+      "agent": "Livon Serum 50 ml ka naya product aaya hai, iske 5 piece trial ke liye rakh dein kya?",
+      "tools": []
+    },
+    {
+      "retailer": "Bas, aur kuch nahi chahiye.",
+      "agent": "Aapka order read back kar deta hoon. Parachute Coconut Oil 500 ml ke 10 piece, total ₹1,760 hua. Kya main ise confirm kar doon?",
+      "tools": [
+        "read_back_order({}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan, confirm kar do.",
+      "agent": "Dhanyavaad ji, aapka order confirm ho gaya hai. Distributor jald deliver karenge. Namaste!",
+      "tools": [
+        "confirm_order({\"retailer_said\": \"Haan, confirm kar do.\"}) -> ok",
+        "end_call({\"outcome\": \"ORDER_PLACED\", \"note\": \"Order placed successfully for Parachute Coconut Oil 500 ml (10 pieces). Total INR 1760.\"}) -> ok"
+      ]
+    }
+  ],
+  "repeat": 0
+}

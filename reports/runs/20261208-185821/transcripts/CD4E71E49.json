@@ -1,0 +1,333 @@
+{
+  "call_id": "CD4E71E49",
+  "retailer_id": "R002",
+  "outcome": "DECLINED",
+  "order_id": null,
+  "languages": [
+    "Hindi"
+  ],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "Namaskar ji, main Marico se ek AI sales assistant hoon. Kya meri baat Modern Kirana Store se ho rahi hai?",
+      "language": "Hindi"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Haan ji, main hi bol raha hoon."
+    },
+    {
+      "speaker": "agent",
+      "text": "Kya abhi aapke paas do minute hain order ke baare mein baat karne ke liye?",
+      "language": "Hindi"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Haan bolo, do minute hai."
+    },
+    {
+      "speaker": "agent",
+      "text": "Pichhli baar aapne Saffola Active 1 litre ke 2 piece liye the, abhi stock kaisa chal raha hai ji?",
+      "language": "Hindi"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Livon Serum 100 ml ke 10 bhej do."
+    },
+    {
+      "speaker": "agent",
+      "text": "Ji, Livon Serum 100 ml abhi stock mein nahi hai. Saffola Active 1 litre ke 4 piece add kar doon?",
+      "language": "Hindi"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Achha, theek hai. Wo rehne do."
+    },
+    {
+      "speaker": "agent",
+      "text": "Saffola Active 1 litre ke 4 piece add kar doon ji?",
+      "language": "Hindi"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Nahi, bas itna hi."
+    },
+    {
+      "speaker": "agent",
+      "text": "Aapko koi aur item chahiye kya ji, jaise Saffola Active ya Set Wet Deodorant?",
+      "language": "Hindi"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Bas, aur kuch nahi chahiye."
+    },
+    {
+      "speaker": "agent",
+      "text": "Koi baat nahi ji, main call band kar raha hoon. Dhanyawad.",
+      "language": "Hindi"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Theek hai."
+    },
+    {
+      "speaker": "agent",
+      "text": "Dhanyawad ji, namaskar!",
+      "language": "Hindi"
+    }
+  ],
+  "events": [
+    {
+      "t": "2026-12-08T18:59:26",
+      "event": "identity",
+      "confirmed": true
+    },
+    {
+      "t": "2026-12-08T18:59:36",
+      "event": "find_product",
+      "query": "Livon Serum",
+      "pack_size": "100 ml",
+      "status": "matched"
+    }
+  ],
+  "llm_usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.14,
+      "promptTokenCount": 3975,
+      "candidatesTokenCount": 26,
+      "totalTokenCount": 4001,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 3975
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.12,
+      "promptTokenCount": 4012,
+      "candidatesTokenCount": 14,
+      "totalTokenCount": 4026,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4012
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.41,
+      "promptTokenCount": 4053,
+      "candidatesTokenCount": 20,
+      "totalTokenCount": 4073,
+      "cachedContentTokenCount": 2001,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4053
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 2001
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.37,
+      "promptTokenCount": 4082,
+      "candidatesTokenCount": 31,
+      "totalTokenCount": 4113,
+      "cachedContentTokenCount": 1995,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4082
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1995
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.32,
+      "promptTokenCount": 4131,
+      "candidatesTokenCount": 29,
+      "totalTokenCount": 4160,
+      "cachedContentTokenCount": 1990,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4131
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1990
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.8,
+      "promptTokenCount": 4262,
+      "candidatesTokenCount": 33,
+      "totalTokenCount": 4295,
+      "cachedContentTokenCount": 1987,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4262
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1987
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.32,
+      "promptTokenCount": 4309,
+      "candidatesTokenCount": 17,
+      "totalTokenCount": 4326,
+      "cachedContentTokenCount": 1983,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4309
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1983
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.37,
+      "promptTokenCount": 4336,
+      "candidatesTokenCount": 12,
+      "totalTokenCount": 4348,
+      "cachedContentTokenCount": 1978,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4336
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1978
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 2.34,
+      "promptTokenCount": 4370,
+      "candidatesTokenCount": 23,
+      "totalTokenCount": 4393,
+      "cachedContentTokenCount": 1974,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4370
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1974
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.54,
+      "promptTokenCount": 4402,
+      "candidatesTokenCount": 17,
+      "totalTokenCount": 4419,
+      "cachedContentTokenCount": 1969,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4402
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1969
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 3.17,
+      "promptTokenCount": 4425,
+      "candidatesTokenCount": 34,
+      "totalTokenCount": 4459,
+      "cachedContentTokenCount": 1964,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4425
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1964
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.3,
+      "promptTokenCount": 4477,
+      "candidatesTokenCount": 9,
+      "totalTokenCount": 4486,
+      "cachedContentTokenCount": 1961,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4477
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1961
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  ]
+}

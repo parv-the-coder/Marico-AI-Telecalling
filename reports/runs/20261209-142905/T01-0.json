@@ -1,0 +1,83 @@
+{
+  "id": "T01",
+  "name": "Tamil order",
+  "tests": "Tamil end to end",
+  "retailer_id": "R031",
+  "language": "Tamil",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "order has P001 x 20",
+      "passed": true,
+      "detail": "got {'P001': 20}"
+    },
+    {
+      "check": "Tamil script before the switch",
+      "passed": true,
+      "detail": "ok"
+    }
+  ],
+  "outcome": "ORDER_PLACED",
+  "order": {
+    "P001": 20
+  },
+  "tasks": [],
+  "turns": 7,
+  "seconds": 13.5,
+  "llm_requests": 12,
+  "llm_failed_attempts": 0,
+  "llm_errors": [],
+  "avg_turn_latency_s": 1.93,
+  "max_turn_latency_s": 2.56,
+  "avg_model_latency_s": 0.98,
+  "input_tokens": 55463,
+  "output_tokens": 332,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "வணக்கம், நான் Marico-விலிருந்து பேசுகிற செயற்கை நுண்ணறிவு உதவியாளர் மீரா. நான் பேசுவது முகமது கிரானா ஸ்டோர்-ஆ?",
+      "tools": []
+    },
+    {
+      "retailer": "ஆமா, நான் தான் பேசுறேன்.",
+      "agent": "உங்களிடம் பேச இரண்டு நிமிடம் இருக்கிறதா?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "சரி, சொல்லுங்க.",
+      "agent": "போன தடவை Parachute Hair Cream 100 g 26 பீஸ் எடுத்தீங்க, இந்த தடவை ஒரு 10 பீஸ் சேர்த்துக்கலாமா?",
+      "tools": []
+    },
+    {
+      "retailer": "Parachute 500 ml 20 வேணும்.",
+      "agent": "சரிங்க, Parachute Coconut Oil 500 ml 20 பீஸ் சேர்த்தாச்சு. அடுத்து, Set Wet Deodorant 150 ml ஒரு 5 பீஸ் சேர்த்துக்கலாமா?",
+      "tools": [
+        "set_item({\"sku\": \"P001\", \"quantity\": 20, \"unit\": \"piece\", \"mode\": \"add\", \"source\": \"retailer\", \"said\": \"Parachute 500 ml 20\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "இல்ல, அவ்வளவு தான்.",
+      "agent": "நம்முடைய Saffola Oats 1 kg நல்லா போகுது சார், நீங்களும் ஒரு 5 பீஸ் வச்சு பார்க்கலாமா?",
+      "tools": [
+        "read_back_order({}) -> cross_sell_first"
+      ]
+    },
+    {
+      "retailer": "வேற எதுவும் வேண்டாம்.",
+      "agent": "Parachute Coconut Oil 500 ml 20 பீஸ், மொத்தம் 3,520 ரூபாய் ஆகுதுங்க. ஆர்டரை உறுதி செய்யலாமா?",
+      "tools": [
+        "read_back_order({}) -> ok"
+      ]
+    },
+    {
+      "retailer": "சரி, confirm பண்ணுங்க.",
+      "agent": "நன்றி sir, உங்கள் ஆர்டர் உறுதி செய்யப்பட்டது, distributor சீக்கிரம் டெலிவரி செய்வார்கள். வணக்கம்!",
+      "tools": [
+        "confirm_order({\"retailer_said\": \"சரி, confirm பண்ணுங்க.\"}) -> ok"
+      ]
+    }
+  ],
+  "repeat": 0
+}

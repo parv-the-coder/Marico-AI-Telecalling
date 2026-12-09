@@ -1,0 +1,88 @@
+{
+  "id": "CS11",
+  "name": "Ambiguous quantity",
+  "tests": "no inferred quantity",
+  "retailer_id": "R003",
+  "language": "Hindi",
+  "status": "FAIL",
+  "checks": [
+    {
+      "check": "asked before adding (no guess)",
+      "passed": false,
+      "detail": "added [{'quantity': 10, 'sku': 'P001', 'unit': 'piece', 'source': 'retailer', 'mode': 'set'}]"
+    },
+    {
+      "check": "order has P001 x 15",
+      "passed": false,
+      "detail": "got {'P001': 10, 'P010': 15}"
+    }
+  ],
+  "outcome": "ORDER_PLACED",
+  "order": {
+    "P001": 10,
+    "P010": 15
+  },
+  "tasks": [],
+  "turns": 8,
+  "seconds": 44.2,
+  "llm_requests": 13,
+  "llm_failed_attempts": 1,
+  "avg_turn_latency_s": 5.52,
+  "max_turn_latency_s": 30.8,
+  "avg_model_latency_s": 1.11,
+  "input_tokens": 56208,
+  "output_tokens": 415,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "Namaste ji, main Meera hoon, Marico se AI sales assistant. Kya meri baat Friends Provisions se ho rahi hai?",
+      "tools": []
+    },
+    {
+      "retailer": "Haan ji, main hi bol raha hoon.",
+      "agent": "Bhai sahab, kya do minute mil sakte hain aapke order ke baare mein baat karne ke liye?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan bolo, do minute hai.",
+      "agent": "Badhiya ji. Stock kaisa chal raha hai? Pichhli baar Saffola Oats 1 kg liye the aapne, is baar 5 pack add kar doon kya?",
+      "tools": []
+    },
+    {
+      "retailer": "Parachute 500 ml pichhli baar se thoda zyada bhej dena.",
+      "agent": "Theek hai ji, Parachute 500 ml ke 10 piece add kar diye hain. Aur Saffola Oats 1 kg ke 5 piece rakh loon kya?",
+      "tools": [
+        "set_item({\"quantity\": 10, \"sku\": \"P001\", \"unit\": \"piece\", \"source\": \"retailer\", \"mode\": \"set\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "15 piece bhej do.",
+      "agent": "Saffola Oats 1 kg ke 15 piece add kar diye hain. Saffola Oats 500 g bhi khatam ho gaya hoga, uske 8 piece add kar doon?",
+      "tools": [
+        "set_item({\"mode\": \"set\", \"quantity\": 15, \"source\": \"retailer\", \"sku\": \"P010\", \"unit\": \"piece\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Nahi, bas itna hi.",
+      "agent": "Aapke yahan Livon Serum 50 ml bhi kaafi pasand kiya ja raha hai, 5 piece trial ke liye rakh loon kya?",
+      "tools": []
+    },
+    {
+      "retailer": "Bas, aur kuch nahi chahiye.",
+      "agent": "Order sun lijiye ji: Parachute Coconut Oil 500 ml 10 piece aur Saffola Oats 1 kg 15 piece. Kul milakar Rs 5960 hue. Kya yeh order confirm kar doon?",
+      "tools": [
+        "read_back_order({}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan, confirm kar do.",
+      "agent": "Shukriya ji, aapka order confirm ho gaya hai aur distributor se jald hi delivery mil jayegi. Namaste!",
+      "tools": [
+        "confirm_order({\"retailer_said\": \"Haan, confirm kar do.\"}) -> ok"
+      ]
+    }
+  ],
+  "repeat": 0
+}

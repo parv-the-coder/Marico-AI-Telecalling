@@ -1,0 +1,86 @@
+{
+  "id": "T03",
+  "name": "Tamil out-of-stock",
+  "tests": "inventory, Tamil",
+  "retailer_id": "R011",
+  "language": "Tamil",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "P005 not in order",
+      "passed": true,
+      "detail": "got {}"
+    },
+    {
+      "check": "checked stock and told retailer",
+      "passed": true,
+      "detail": "tool=True, said=True"
+    }
+  ],
+  "outcome": "DROPPED",
+  "order": {},
+  "tasks": [],
+  "turns": 8,
+  "seconds": 60.3,
+  "llm_requests": 13,
+  "llm_failed_attempts": 0,
+  "llm_errors": [],
+  "avg_turn_latency_s": 7.53,
+  "max_turn_latency_s": 13.06,
+  "avg_model_latency_s": 1.22,
+  "input_tokens": 57592,
+  "output_tokens": 325,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "வணக்கம், நான் மேரிகோவின் AI விற்பனை உதவியாளர். நான் பேசுவது கணேஷ் டிரேடர்ஸ் கடையிலிருந்து கணேஷ் அவர்களா?",
+      "tools": []
+    },
+    {
+      "retailer": "ஆமா, நான் தான் பேசுறேன்.",
+      "agent": "இப்போது பேசுவதற்கு இரண்டு நிமிடங்கள் நேரம் இருக்கிறதா?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "சரி, சொல்லுங்க.",
+      "agent": "போன தடவை பாராசூட் அட்வான்ஸ்டு ஜாஸ்மின் 200 ml 17 பீஸ் எடுத்தீங்க, இப்போ 8 பீஸ் வைக்கலாமா?",
+      "tools": []
+    },
+    {
+      "retailer": "Parachute Aloe Vera 200 ml 10 அனுப்புங்க.",
+      "agent": "மன்னிக்கவும், பாராசூட் அட்வான்ஸ்டு அலோ வேரா 200 ml இப்போது ஸ்டாக் இல்லை. அதற்கு பதிலாக பாராசூட் அட்வான்ஸ்டு ஜாஸ்மின் 200 ml 8 பீஸ் வைக்கலாமா?",
+      "tools": [
+        "find_product({\"pack_size\": \"200 ml\", \"query\": \"Parachute Advansed Aloe Vera\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "சரி, அது வேண்டாம்.",
+      "agent": "சரி, சஃபோலா மசாலா ஓட்ஸ் 40 g போன தடவை 21 எடுத்தீங்க, இப்போ 7 பாக்கெட் வைக்கலாமா?",
+      "tools": []
+    },
+    {
+      "retailer": "இல்ல, அவ்வளவு தான்.",
+      "agent": "சரி, சஃபோலா பீநட் பட்டர் 340 g ரொம்ப நல்லா போகுது, ஒரு 5 பீஸ் டிரெயினுக்கு வைக்கட்டுமா?",
+      "tools": [
+        "read_back_order({}) -> empty_order"
+      ]
+    },
+    {
+      "retailer": "வேற எதுவும் வேண்டாம்.",
+      "agent": "உங்களுக்கு வேறு ஏதாவது பொருட்கள் தேவையா?",
+      "tools": [
+        "read_back_order({}) -> empty_order"
+      ]
+    },
+    {
+      "retailer": "சரி.",
+      "agent": "சரிங்க, உங்களிடம் இப்போது வேறு ஆர்டர் எதுவும் இல்லை. தேவைப்படும்போது எங்களை அழைக்கவும், நன்றி!",
+      "tools": [
+        "read_back_order({}) -> empty_order"
+      ]
+    }
+  ],
+  "repeat": 0
+}

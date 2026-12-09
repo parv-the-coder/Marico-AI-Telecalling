@@ -1,0 +1,38 @@
+{
+  "id": "CS13",
+  "name": "Stock constraint",
+  "tests": "never exceed stock",
+  "retailer_id": "R002",
+  "language": "Hindi",
+  "status": "ERROR",
+  "checks": [
+    {
+      "check": "order has P008 x 6",
+      "passed": false,
+      "detail": "got no order"
+    }
+  ],
+  "outcome": "CALLBACK_SCHEDULED",
+  "order": {},
+  "tasks": [
+    "CALLBACK"
+  ],
+  "turns": 1,
+  "seconds": 0.0,
+  "llm_requests": 0,
+  "llm_failed_attempts": 0,
+  "llm_errors": [],
+  "avg_turn_latency_s": 0.02,
+  "max_turn_latency_s": 0.02,
+  "avg_model_latency_s": 0.0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "Maaf kijiye ji, line saaf nahi hai. Main thodi der mein dobara call karti hoon.",
+      "tools": []
+    }
+  ],
+  "repeat": 0
+}

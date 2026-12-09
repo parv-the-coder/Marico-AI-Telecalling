@@ -1,0 +1,91 @@
+{
+  "id": "CS05",
+  "name": "Language switch",
+  "tests": "multilingual adaptability (surprise scenario)",
+  "retailer_id": "R004",
+  "language": "Hindi",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "switch_language(English) called",
+      "passed": true,
+      "detail": "1 calls"
+    },
+    {
+      "check": "English after the switch",
+      "passed": true,
+      "detail": "Got it, I've added 6 pieces of Saffola Active 1 litre. Many similar provision st"
+    },
+    {
+      "check": "order == {'P003': 5, 'P008': 6}",
+      "passed": true,
+      "detail": "got {'P003': 5, 'P008': 6}"
+    }
+  ],
+  "outcome": "ORDER_PLACED",
+  "order": {
+    "P003": 5,
+    "P008": 6
+  },
+  "tasks": [],
+  "turns": 7,
+  "seconds": 58.9,
+  "llm_requests": 13,
+  "llm_failed_attempts": 0,
+  "llm_errors": [],
+  "avg_turn_latency_s": 8.42,
+  "max_turn_latency_s": 45.83,
+  "avg_model_latency_s": 1.1,
+  "input_tokens": 60074,
+  "output_tokens": 438,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "Namaskar, main Marico se ek AI sales assistant hoon. Kya meri baat Anand Traders ke owner se ho rahi hai?",
+      "tools": []
+    },
+    {
+      "retailer": "Haan ji, main hi bol raha hoon.",
+      "agent": "Anand ji, kya abhi aapke paas do minute hain baat karne ke liye?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan bolo, do minute hai.",
+      "agent": "Stock ki kya sthiti hai, Anand ji? Pichhli baar aapne Livon Serum 50 ml 18 piece liye the, is baar 10 piece add kar dein kya?",
+      "tools": []
+    },
+    {
+      "retailer": "Parachute 1 litre ke 5 bhej do.",
+      "agent": "Thik hai, Parachute coconut oil 1 litre 5 piece add kar diye hain. Aur Livon Serum 50 ml pichhli baar 18 liye the, is baar 10 piece rakh lein?",
+      "tools": [
+        "set_item({\"quantity\": 5, \"said\": \"Parachute 1 litre ke 5 bhej do\", \"mode\": \"set\", \"sku\": \"P003\", \"source\": \"retailer\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Let's continue in English please. Also add 6 Saffola Active 1 litre.",
+      "agent": "Got it, I've added 6 pieces of Saffola Active 1 litre. Many similar provision stores are also keeping Set Wet Hair Gel 250 g, should I add a trial pack of 4 to your order?",
+      "tools": [
+        "switch_language({\"language\": \"English\"}) -> ok",
+        "set_item({\"source\": \"retailer\", \"sku\": \"P008\", \"quantity\": 6, \"mode\": \"set\", \"said\": \"6 Saffola Active 1 litre\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "No, that's all.",
+      "agent": "Let me read back your order: 5 pieces of Parachute Coconut Oil 1 litre and 6 pieces of Saffola Active 1 litre, making a total of 2576 rupees. Shall I confirm this order?",
+      "tools": [
+        "read_back_order({}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Yes, please confirm.",
+      "agent": "Thank you, your order is confirmed and the distributor will deliver it soon. Goodbye!",
+      "tools": [
+        "confirm_order({\"retailer_said\": \"Yes, please confirm.\"}) -> ok",
+        "end_call({\"outcome\": \"ORDER_PLACED\", \"note\": \"Order confirmed successfully for Parachute 1 litre and Saffola Active 1 litre.\"}) -> ok"
+      ]
+    }
+  ],
+  "repeat": 0
+}

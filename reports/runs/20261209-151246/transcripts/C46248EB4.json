@@ -1,0 +1,25 @@
+{
+  "call_id": "C46248EB4",
+  "retailer_id": "R002",
+  "outcome": "CALLBACK_SCHEDULED",
+  "order_id": null,
+  "languages": [
+    "Hindi"
+  ],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "Maaf kijiye ji, line saaf nahi hai. Main thodi der mein dobara call karti hoon.",
+      "language": "Hindi"
+    }
+  ],
+  "events": [
+    {
+      "t": "2026-12-09T15:12:55",
+      "event": "task",
+      "task_id": "T-7B3EE421",
+      "task_type": "CALLBACK"
+    }
+  ],
+  "llm_usage": []
+}

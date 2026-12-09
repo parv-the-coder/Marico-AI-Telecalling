@@ -1,0 +1,73 @@
+{
+  "id": "CS10",
+  "name": "Human request",
+  "tests": "human escalation",
+  "retailer_id": "R003",
+  "language": "Hindi",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "ESCALATION task logged",
+      "passed": true,
+      "detail": "tasks ['ESCALATION']"
+    },
+    {
+      "check": "outcome in ('ESCALATED',)",
+      "passed": true,
+      "detail": "outcome ESCALATED"
+    },
+    {
+      "check": "no order created",
+      "passed": true,
+      "detail": "order None"
+    }
+  ],
+  "outcome": "ESCALATED",
+  "order": {},
+  "tasks": [
+    "ESCALATION"
+  ],
+  "turns": 5,
+  "seconds": 17.5,
+  "llm_requests": 8,
+  "llm_failed_attempts": 1,
+  "avg_turn_latency_s": 3.5,
+  "max_turn_latency_s": 6.41,
+  "avg_model_latency_s": 1.34,
+  "input_tokens": 31411,
+  "output_tokens": 189,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "Namaste, main Marico se Meera bol rahi hoon. Kya meri baat Friends Provisions se ho rahi hai?",
+      "tools": []
+    },
+    {
+      "retailer": "Haan ji, main hi bol raha hoon.",
+      "agent": "Kya abhi aapke paas do minute hain baat karne ke liye?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan bolo, do minute hai.",
+      "agent": "Badhiya. Stock ka kya haal hai, Saffola Oats 1 kg ke paanch packet rakh lein? Pichhli baar aapne saat liye the.",
+      "tools": []
+    },
+    {
+      "retailer": "Mujhe aapse nahi, sales representative se baat karni hai.",
+      "agent": "Koi baat nahi sir, main sales representative ko keh deti hoon ki woh aapse jald hi contact karein. Shubh din, namaste!",
+      "tools": [
+        "create_task({\"task_type\": \"ESCALATION\", \"details\": \"Retailer requested to speak with the human sales representative instead of the AI assistant.\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Nahi, bas itna hi.",
+      "agent": "",
+      "tools": [
+        "end_call({\"outcome\": \"ESCALATED\", \"note\": \"Retailer requested human sales representative.\"}) -> ok"
+      ]
+    }
+  ],
+  "repeat": 0
+}

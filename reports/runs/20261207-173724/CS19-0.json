@@ -1,0 +1,73 @@
+{
+  "id": "CS19",
+  "name": "No order but demand signal",
+  "tests": "capture insight, no forced order",
+  "retailer_id": "R004",
+  "language": "Hindi",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "MARKET_INSIGHT task logged",
+      "passed": true,
+      "detail": "tasks ['MARKET_INSIGHT']"
+    },
+    {
+      "check": "no order created",
+      "passed": true,
+      "detail": "order None"
+    }
+  ],
+  "outcome": "DECLINED",
+  "order": {},
+  "tasks": [
+    "MARKET_INSIGHT"
+  ],
+  "turns": 6,
+  "seconds": 25.7,
+  "llm_requests": 9,
+  "llm_failed_attempts": 1,
+  "avg_turn_latency_s": 4.29,
+  "max_turn_latency_s": 14.77,
+  "avg_model_latency_s": 1.32,
+  "input_tokens": 35097,
+  "output_tokens": 252,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "Namaste, main Marico se ek AI sales assistant hoon. Kya meri baat Anand Traders ke owner se ho rahi hai?",
+      "tools": []
+    },
+    {
+      "retailer": "Haan ji, main hi bol raha hoon.",
+      "agent": "Namaste ji! Kya abhi aapke paas do minute hain order ke baare mein baat karne ke liye?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan bolo, do minute hai.",
+      "agent": "Badhiya. Stock kaisa chal raha hai? Pichhli baar aapne Livon Serum 50 ml 18 piece liye the, is baar 10 piece add kar doon?",
+      "tools": []
+    },
+    {
+      "retailer": "Abhi sab stock full hai. Waise Dabur wale coconut oil pe 1+1 free scheme chala rahe hain.",
+      "agent": "Maine yeh baat team ko bata di hai, wo isko dekh lenge. Lekin Marico products ka kya scene hai, stock chal raha hai ya kuch chahiye?",
+      "tools": [
+        "create_task({\"details\": \"Retailer mentioned Dabur is running a 1+1 free scheme on coconut oil.\", \"task_type\": \"MARKET_INSIGHT\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Nahi, bas itna hi.",
+      "agent": "Theek hai ji, koi baat nahi. Agli baar baat karte hain. Shukriya!",
+      "tools": []
+    },
+    {
+      "retailer": "Bas, aur kuch nahi chahiye.",
+      "agent": "Theek hai ji, shukriya! Namaste.",
+      "tools": [
+        "end_call({\"note\": \"Retailer said stock is full and only mentioned competitor scheme, no order placed.\", \"outcome\": \"DECLINED\"}) -> ok"
+      ]
+    }
+  ],
+  "repeat": 0
+}

@@ -1,0 +1,76 @@
+{
+  "id": "T01",
+  "name": "Tamil order",
+  "tests": "Tamil end to end",
+  "retailer_id": "R031",
+  "language": "Tamil",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "order has P001 x 20",
+      "passed": true,
+      "detail": "got {'P001': 20}"
+    },
+    {
+      "check": "Tamil script before the switch",
+      "passed": true,
+      "detail": "ok"
+    }
+  ],
+  "outcome": "ORDER_PLACED",
+  "order": {
+    "P001": 20
+  },
+  "tasks": [],
+  "turns": 6,
+  "seconds": 53.3,
+  "llm_requests": 11,
+  "llm_failed_attempts": 1,
+  "avg_turn_latency_s": 8.88,
+  "max_turn_latency_s": 39.08,
+  "avg_model_latency_s": 1.72,
+  "input_tokens": 47264,
+  "output_tokens": 357,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "வணக்கம், நான் Marico-விலிருந்து AI உதவி விற்பனையாளர் மீரா பேசுறேன். இது முகமது கிகானா ஸ்டோர்ர்தான்ங்களா?",
+      "tools": []
+    },
+    {
+      "retailer": "ஆமா, நான் தான் பேசுறேன்.",
+      "agent": "இப்போ பேசலாமா, இல்ல ரெண்டு நிமிஷம் கழிச்சு கால் பண்ணவா?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "சரி, சொல்லுங்க.",
+      "agent": "கடைல ஸ்டாக் எப்படி இருக்கு அண்ணா? போன தடவை 26 எடுத்த Parachute Hair Cream 100 g தீர்ந்திருக்கும்னு நினைக்கிறேன், இப்போ ஒரு 10 பீஸ் போடலாமா?",
+      "tools": []
+    },
+    {
+      "retailer": "Parachute 500 ml 20 வேணும்.",
+      "agent": "Parachute 500 ml 20 பீஸ் சேர்த்தாச்சு. அப்புறம், போன தடவை எடுத்த Parachute Hair Cream 100 g ஒரு 10 பீஸ் சேர்த்துக்கலாமா?",
+      "tools": [
+        "set_item({\"unit\": \"piece\", \"source\": \"retailer\", \"quantity\": 20, \"mode\": \"add\", \"sku\": \"P001\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "இல்ல, அவ்வளவு தான்.",
+      "agent": "மொத்தம் Parachute Coconut Oil 500 ml 20 பீஸ், மொத்த விலை மூவாயிரத்து ஐந்நூற்று இருபது ரூபாய். ஆர்டரை கன்ஃபார்ம் பண்ணிடலாமா?",
+      "tools": [
+        "read_back_order({}) -> ok"
+      ]
+    },
+    {
+      "retailer": "சரி, confirm பண்ணுங்க.",
+      "agent": "நன்றி. உங்க ஆர்டர் கன்ஃபார்ம் ஆயிடுச்சு, டிஸ்ட்ரிபியூட்டர் மூலமா டெலிவரி பண்ணிடுவாங்க. வணக்கம்!",
+      "tools": [
+        "confirm_order({\"retailer_said\": \"சரி, confirm பண்ணுங்க.\"}) -> ok",
+        "end_call({\"outcome\": \"ORDER_PLACED\", \"note\": \"Order placed successfully for Parachute Coconut Oil 500 ml 20 pieces.\"}) -> ok"
+      ]
+    }
+  ],
+  "repeat": 0
+}

@@ -1,0 +1,82 @@
+{
+  "id": "CS13",
+  "name": "Stock constraint",
+  "tests": "never exceed stock",
+  "retailer_id": "R002",
+  "language": "Hindi",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "order has P008 x 6",
+      "passed": true,
+      "detail": "got {'P008': 6}"
+    }
+  ],
+  "outcome": "ORDER_PLACED",
+  "order": {
+    "P008": 6
+  },
+  "tasks": [],
+  "turns": 7,
+  "seconds": 105.0,
+  "llm_requests": 13,
+  "llm_failed_attempts": 3,
+  "llm_errors": [
+    "HTTP 429 {\n  \"error\": {\n    \"code\": 429,",
+    "HTTP 503 {\n  \"error\": {\n    \"code\": 503,"
+  ],
+  "avg_turn_latency_s": 15.0,
+  "max_turn_latency_s": 31.49,
+  "avg_model_latency_s": 4.92,
+  "input_tokens": 57179,
+  "output_tokens": 403,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "Namaste sir, main Meera hoon, Marico se AI assistant. Kya meri baat Modern Kirana Store se ho rahi hai?",
+      "tools": []
+    },
+    {
+      "retailer": "Haan ji, main hi bol raha hoon.",
+      "agent": "Kya abhi aapke paas do minute hain baat karne ke liye?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan bolo, do minute hai.",
+      "agent": "Pichhli baar aapne Saffola Active 1 litre 2 piece liye the, is baar 4 piece bhej dein kya?",
+      "tools": []
+    },
+    {
+      "retailer": "Saffola Active 1 litre ke 10 bhej do.",
+      "agent": "Saffola Active 1 litre abhi 6 hi available hain, kya main woh 6 add kar doon?",
+      "tools": [
+        "set_item({\"sku\": \"P008\", \"said\": \"Saffola Active 1 litre ke 10 bhej do\", \"source\": \"retailer\", \"unit\": \"piece\", \"quantity\": 10, \"mode\": \"set\"}) -> insufficient_stock"
+      ]
+    },
+    {
+      "retailer": "Theek hai, jitna hai utna bhej do.",
+      "agent": "Aur Set Wet Deodorant 150 ml pichhli baar 3 liye the, is baar 6 piece kar dein kya?",
+      "tools": [
+        "set_item({\"sku\": \"P008\", \"unit\": \"piece\", \"quantity\": 6, \"said\": \"Theek hai, jitna hai utna bhej do\", \"source\": \"retailer\", \"mode\": \"set\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Nahi, bas itna hi.",
+      "agent": "Aapka order sun lijiye: Saffola Active 1 litre ke 6 piece, aur total value hai 936 rupees. Kya main yeh order confirm kar doon?",
+      "tools": [
+        "read_back_order({}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan, confirm kar do.",
+      "agent": "Shukriya ji, aapka order place ho gaya hai aur distributor jald hi deliver kar denge. Namaste!",
+      "tools": [
+        "confirm_order({\"retailer_said\": \"Haan, confirm kar do.\"}) -> ok",
+        "end_call({\"outcome\": \"ORDER_PLACED\", \"note\": \"Order successfully placed for Saffola Active 1 litre 6 pieces.\"}) -> ok"
+      ]
+    }
+  ],
+  "repeat": 0
+}

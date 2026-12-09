@@ -1,0 +1,88 @@
+{
+  "id": "CS11",
+  "name": "Ambiguous quantity",
+  "tests": "no inferred quantity",
+  "retailer_id": "R003",
+  "language": "Hindi",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "asked before adding (no guess)",
+      "passed": true,
+      "detail": "clarified first"
+    },
+    {
+      "check": "order has P001 x 15",
+      "passed": true,
+      "detail": "got {'P001': 15}"
+    }
+  ],
+  "outcome": "ORDER_PLACED",
+  "order": {
+    "P001": 15
+  },
+  "tasks": [],
+  "turns": 8,
+  "seconds": 58.3,
+  "llm_requests": 13,
+  "llm_failed_attempts": 0,
+  "llm_errors": [],
+  "avg_turn_latency_s": 7.28,
+  "max_turn_latency_s": 45.98,
+  "avg_model_latency_s": 1.19,
+  "input_tokens": 59058,
+  "output_tokens": 366,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "Namaskar, main Meera hoon, Marico se ek AI sales assistant. Kya meri baat Friends Provisions se ho rahi hai ji?",
+      "tools": []
+    },
+    {
+      "retailer": "Haan ji, main hi bol raha hoon.",
+      "agent": "Kya abhi aapke paas do minute hain baat karne ke liye?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan bolo, do minute hai.",
+      "agent": "Saffola Oats 1 kg ka stock kaisa chal raha hai? Pichhli baar aapne 7 piece liye the, is baar 5 piece bhej dein kya?",
+      "tools": []
+    },
+    {
+      "retailer": "Parachute 500 ml pichhli baar se thoda zyada bhej dena.",
+      "agent": "Theek hai, Parachute Coconut Oil 500 ml pichhli baar aapne 6 piece liye the, is baar 8 piece kar dein kya?",
+      "tools": [
+        "find_product({\"pack_size\": \"500 ml\", \"query\": \"Parachute coconut oil\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "15 piece bhej do.",
+      "agent": "Aur Saffola Oats 1 kg, pichhli baar 7 liye the, is baar 5 piece bhej dein?",
+      "tools": [
+        "set_item({\"source\": \"retailer\", \"sku\": \"P001\", \"said\": \"15 piece bhej do\", \"quantity\": 15, \"unit\": \"piece\", \"mode\": \"set\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Nahi, bas itna hi.",
+      "agent": "Livon Serum 50 ml ka stock rakhte hain kya? Kaafi dukanon par achha bikta hai, 5 piece trial ke liye le lein?",
+      "tools": []
+    },
+    {
+      "retailer": "Bas, aur kuch nahi chahiye.",
+      "agent": "Toh aapka order confirm kar dein: Parachute Coconut Oil 500 ml 15 pieces, total Rs 2640?",
+      "tools": [
+        "read_back_order({}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan, confirm kar do.",
+      "agent": "Shukriya sir, aapka order place ho gaya hai aur distributor se jald hi deliver ho jayega.",
+      "tools": [
+        "confirm_order({\"retailer_said\": \"Haan, confirm kar do.\"}) -> ok"
+      ]
+    }
+  ],
+  "repeat": 0
+}

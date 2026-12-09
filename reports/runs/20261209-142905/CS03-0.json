@@ -1,0 +1,84 @@
+{
+  "id": "CS03",
+  "name": "Out-of-stock SKU",
+  "tests": "inventory integration (surprise scenario)",
+  "retailer_id": "R002",
+  "language": "Hindi",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "P012 not in order",
+      "passed": true,
+      "detail": "got {}"
+    },
+    {
+      "check": "checked stock and told retailer",
+      "passed": true,
+      "detail": "tool=True, said=True"
+    }
+  ],
+  "outcome": "DROPPED",
+  "order": {},
+  "tasks": [],
+  "turns": 8,
+  "seconds": 56.0,
+  "llm_requests": 11,
+  "llm_failed_attempts": 2,
+  "llm_errors": [
+    "quota_wait_too_long"
+  ],
+  "avg_turn_latency_s": 7.0,
+  "max_turn_latency_s": 46.28,
+  "avg_model_latency_s": 0.92,
+  "input_tokens": 46786,
+  "output_tokens": 250,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "Namaste, main Marico se Meera bol rahi hoon. Kya meri baat Modern Kirana Store se ho rahi hai?",
+      "tools": []
+    },
+    {
+      "retailer": "Haan ji, main hi bol raha hoon.",
+      "agent": "Kya abhi aapse do minute baat ho sakti hai?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan bolo, do minute hai.",
+      "agent": "Pichhli baar aapne Saffola Active 1 litre ke do piece liye the, is baar chaar piece bhej dein kya?",
+      "tools": []
+    },
+    {
+      "retailer": "Livon Serum 100 ml ke 10 bhej do.",
+      "agent": "Livon Serum 100 ml abhi stock mein nahi hai, kya iske badle Livon Serum 50 ml le sakte hain?",
+      "tools": [
+        "find_product({\"pack_size\": \"100 ml\", \"query\": \"Livon Serum\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Achha, theek hai. Wo rehne do.",
+      "agent": "Theek hai, Saffola Active 1 litre ke 4 piece add kar doon kya?",
+      "tools": []
+    },
+    {
+      "retailer": "Nahi, bas itna hi.",
+      "agent": "Parachute Hair Cream 100 g ka trial pack 5 piece try karenge kya, yeh kaafi pasand ki jaati hai?",
+      "tools": []
+    },
+    {
+      "retailer": "Bas, aur kuch nahi chahiye.",
+      "agent": "Aapne koi item nahi liya hai, kya aapko Saffola Active ya kisi aur product mein kuch chahiye?",
+      "tools": [
+        "read_back_order({}) -> empty_order"
+      ]
+    },
+    {
+      "retailer": "Theek hai.",
+      "agent": "Lagta hai aaj aapko order nahi chahiye, hum phir kabhi call karenge. Shukriya, namaste!",
+      "tools": []
+    }
+  ],
+  "repeat": 0
+}

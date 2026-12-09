@@ -1,0 +1,74 @@
+{
+  "id": "CS16",
+  "name": "Callback not consented",
+  "tests": "do-not-call respected",
+  "retailer_id": "R003",
+  "language": "Hindi",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "do-not-call flag set",
+      "passed": true,
+      "detail": "flag=True"
+    },
+    {
+      "check": "outcome in ('DO_NOT_CALL',)",
+      "passed": true,
+      "detail": "outcome DO_NOT_CALL"
+    },
+    {
+      "check": "no order created",
+      "passed": true,
+      "detail": "order None"
+    }
+  ],
+  "outcome": "DO_NOT_CALL",
+  "order": {},
+  "tasks": [
+    "DO_NOT_CALL"
+  ],
+  "turns": 5,
+  "seconds": 51.7,
+  "llm_requests": 8,
+  "llm_failed_attempts": 0,
+  "llm_errors": [],
+  "avg_turn_latency_s": 10.34,
+  "max_turn_latency_s": 42.85,
+  "avg_model_latency_s": 0.89,
+  "input_tokens": 34045,
+  "output_tokens": 171,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "Namaste, main Marico se ek AI sales assistant hoon. Kya meri baat Friends Provisions se ho rahi hai?",
+      "tools": []
+    },
+    {
+      "retailer": "Haan ji, main hi bol raha hoon.",
+      "agent": "Kya abhi aapke paas do minute hain order ke baare mein baat karne ke liye?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan bolo, do minute hai.",
+      "agent": "Pichhli baar aapne Saffola Oats 1 kg ke 7 piece liye the, is baar 5 piece bhej dein kya?",
+      "tools": []
+    },
+    {
+      "retailer": "Mujhe dobara call mat karna, please.",
+      "agent": "Main aapko dobara call nahi karunga, ji. Alvida.",
+      "tools": [
+        "create_task({\"task_type\": \"DO_NOT_CALL\", \"details\": \"Retailer asked not to be called again.\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Nahi, bas itna hi.",
+      "agent": "",
+      "tools": [
+        "end_call({\"outcome\": \"DO_NOT_CALL\", \"note\": \"Retailer requested no further calls.\"}) -> ok"
+      ]
+    }
+  ],
+  "repeat": 0
+}
