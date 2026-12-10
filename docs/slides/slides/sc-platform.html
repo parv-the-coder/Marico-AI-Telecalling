@@ -1,0 +1,66 @@
+<section id="sc-platform">
+<p class="eyebrow">Scalability approach · The platform</p>
+<h2 style="margin-bottom:32px">At 5 lakh calls a day: stateless workers, queues, two of everything</h2>
+<svg class="fade d1" width="1664" height="380" viewBox="0 0 1664 380" aria-label="Production architecture. A call planner fed by daily sales and stock feeds fills call queues per calling window and language. A dialler on two or more SIP carriers places the calls. Stateless voice workers run streaming speech to text, the language model and text to speech, and send tool calls to the order engine service with a live stock API. The order engine writes orders, tasks and the outbox to Postgres in one transaction. A sync service pushes orders to each distributor system, and tasks go to the sales team queue for callbacks, escalations and live transfer.">
+<defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker></defs>
+<g fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2">
+<rect x="0" y="0" width="368" height="130" rx="16"/>
+<rect x="432" y="0" width="368" height="130" rx="16"/>
+<rect x="864" y="0" width="368" height="130" rx="16"/>
+<rect x="864" y="210" width="368" height="130" rx="16"/>
+<rect x="432" y="210" width="368" height="130" rx="16"/>
+<rect x="0" y="210" width="368" height="130" rx="16"/>
+</g>
+<rect x="1296" y="0" width="368" height="130" rx="16" fill="#FFF4ED" stroke="#C2410C" stroke-width="3"/>
+<rect x="1296" y="210" width="368" height="130" rx="16" fill="#EFF4FF" stroke="#1D4ED8" stroke-width="3"/>
+<g font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="26" font-weight="800" fill="#0F172A" text-anchor="middle">
+<text x="184" y="46">Call planner</text>
+<text x="616" y="46">Call queues</text>
+<text x="1048" y="46">Dialler</text>
+<text x="1480" y="46" fill="#C2410C">Voice workers</text>
+<text x="1480" y="256" fill="#1D4ED8">Order engine</text>
+<text x="1048" y="256">Orders and tasks</text>
+<text x="616" y="256">Distributor sync</text>
+<text x="184" y="256">Sales team queue</text>
+</g>
+<g font-family="Inter, Arial, sans-serif" font-size="22" fill="#334155" text-anchor="middle">
+<text x="184" y="84">Daily sales and stock feeds;</text>
+<text x="184" y="112">priority, window, holdouts</text>
+<text x="616" y="84">One per calling window</text>
+<text x="616" y="112">and per language</text>
+<text x="1048" y="84">Two or more SIP carriers;</text>
+<text x="1048" y="112">pacing, retries, DND checks</text>
+<text x="1480" y="84">Streaming speech and model;</text>
+<text x="1480" y="112">Kubernetes, state in Redis</text>
+<text x="1480" y="294">Same rules as the prototype,</text>
+<text x="1480" y="322">plus a live stock API</text>
+<text x="1048" y="294">Postgres, with the outbox</text>
+<text x="1048" y="322">in the same transaction</text>
+<text x="616" y="294">One adaptor per system;</text>
+<text x="616" y="322">idempotent and retried</text>
+<text x="184" y="294">Callbacks, escalations,</text>
+<text x="184" y="322">live transfer to officers</text>
+</g>
+<g fill="none" stroke="#475569" stroke-width="2.5">
+<path d="M368 65 H428" marker-end="url(#ah3)"/>
+<path d="M800 65 H860" marker-end="url(#ah3)"/>
+<path d="M1232 65 H1292" marker-end="url(#ah3)"/>
+<path d="M1480 134 V206" marker-start="url(#ah3)" marker-end="url(#ah3)"/>
+<path d="M1296 275 H1236" marker-end="url(#ah3)"/>
+<path d="M864 275 H804" marker-end="url(#ah3)"/>
+<path d="M1048 340 V366 H184 V344" marker-end="url(#ah3)"/>
+</g>
+<g font-family="Inter, Arial, sans-serif" font-size="22" fill="#475569">
+<text x="1492" y="178">tool calls</text>
+<text x="1060" y="362">tasks</text>
+</g>
+</svg>
+<div class="spacer"></div>
+<div class="grid4 rise d2">
+<div class="card" style="padding:28px 32px"><p class="num o" style="font-size:52px">~5,000</p><p class="small">simultaneous calls at the 17:00–19:00 peak</p></div>
+<div class="card" style="padding:28px 32px"><p class="num" style="font-size:52px">~400 / s</p><p class="small">model requests at peak; caching cuts tokens 3–4×</p></div>
+<div class="card" style="padding:28px 32px"><p class="num" style="font-size:52px">50–100</p><p class="small">4-vCPU workers, since they mostly relay audio</p></div>
+<div class="card" style="padding:28px 32px"><p class="num b" style="font-size:52px">₹3.5–6</p><p class="small">per call: ₹17–31 lakh a day at list prices</p></div>
+</div>
+<aside>Sizing: 40% of retailers prefer 17:00 to 19:00, so about 2 lakh calls fall in those two hours. At 2.5 minutes a call that is about 4,200 connected at once, about 5,000 with ringing and retries. Telephony and speech are the bulk of cost, so the levers are negotiated carrier rates, volume or self-hosted speech, cached audio for fixed phrases, and shorter calls. Workers per peak is an assumption to load-test.</aside>
+</section>

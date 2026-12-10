@@ -1,0 +1,17 @@
+<section id="risks">
+<p class="eyebrow">E · Risks</p>
+<h2 style="margin-bottom:28px">Main risks, and what is already built against them</h2>
+<table>
+<tr><th style="width:430px">Risk</th><th>Mitigation</th></tr>
+<tr><td class="k">Wrong orders reaching distributors</td><td>Engine guardrails (built), read-back before confirmation (built), distributor-side validation (mocked), daily accuracy audits</td></tr>
+<tr><td class="k">Retailer trust</td><td>AI disclosure in the first line, one cross-sell per call, a person one sentence away, strict frequency caps</td></tr>
+<tr><td class="k">Stock data going stale</td><td>Stock re-checked at confirmation (built); a live stock API with a short cache</td></tr>
+<tr><td class="k">Cost at scale</td><td>Telephony and speech dominate: negotiate volume pricing, cache fixed audio, self-host where cheaper</td></tr>
+<tr><td class="k">Model or provider outage</td><td>Fallback model, OpenAI as a second provider with mid-call failover, callback-and-end behaviour (all built)</td></tr>
+</table>
+<div class="spacer"></div>
+<div class="card code rise d1">
+<p class="small"><span class="strong">Before any real call:</span> DLT registration and calling rules under TRAI’s commercial communication regulations, recorded retailer consent, and data handling under the Digital Personal Data Protection Act, 2023, all with legal review.</p>
+</div>
+<aside>The prototype already refuses to dial do-not-call retailers and discloses that Meera is an AI assistant at the start of every call.</aside>
+</section>

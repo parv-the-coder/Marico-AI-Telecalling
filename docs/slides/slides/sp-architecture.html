@@ -1,0 +1,75 @@
+<section id="sp-architecture">
+<p class="eyebrow">Solution architecture</p>
+<h2 style="margin-bottom:28px"><span class="orange">The model talks</span>, <span class="blue">code decides</span>: the prototype as built</h2>
+<svg class="fade d1" width="1664" height="680" viewBox="0 0 1664 680" aria-label="Prototype architecture. The retailer talks through a browser to a FastAPI WebSocket voice server. Audio goes to Sarvam speech to text, text to the agent loop (Gemini 3.5 Flash-Lite with function calling and an OpenAI backup), and replies go through Sarvam text to speech back to the retailer. The agent gets a call brief from the recommender and sends tool calls to the deterministic order engine. The order engine writes orders and tasks to SQLite, which holds the workbook, orders, tasks, call log and outbox, and feeds the recommender. A sync worker pushes orders from the outbox to a mock distributor order system, and the outcomes dashboard reads the database.">
+<defs>
+<marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker>
+</defs>
+<g fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2">
+<rect x="0" y="20" width="260" height="130" rx="16"/>
+<rect x="330" y="20" width="300" height="130" rx="16"/>
+<rect x="700" y="20" width="320" height="130" rx="16"/>
+<rect x="700" y="260" width="320" height="130" rx="16"/>
+<rect x="1090" y="260" width="277" height="130" rx="16"/>
+<rect x="0" y="490" width="260" height="120" rx="16"/>
+<rect x="330" y="490" width="300" height="120" rx="16"/>
+<rect x="700" y="490" width="320" height="120" rx="16"/>
+<rect x="1090" y="490" width="574" height="120" rx="16"/>
+</g>
+<rect x="1090" y="20" width="574" height="130" rx="16" fill="#FFF4ED" stroke="#C2410C" stroke-width="3"/>
+<rect x="1387" y="260" width="277" height="130" rx="16" fill="#EFF4FF" stroke="#1D4ED8" stroke-width="3"/>
+<g font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="26" font-weight="800" fill="#0F172A" text-anchor="middle">
+<text x="130" y="72">Retailer</text>
+<text x="480" y="72">Voice server</text>
+<text x="860" y="72">Speech to text</text>
+<text x="1377" y="62" fill="#C2410C">Agent loop (the model)</text>
+<text x="860" y="312">Text to speech</text>
+<text x="1228" y="302">Recommender</text>
+<text x="1525" y="312" fill="#1D4ED8">Order engine</text>
+<text x="130" y="540">Dashboard</text>
+<text x="480" y="540">Distributor system</text>
+<text x="860" y="540">Sync worker</text>
+<text x="1377" y="540">SQLite database</text>
+</g>
+<g font-family="Inter, Arial, sans-serif" font-size="22" fill="#334155" text-anchor="middle">
+<text x="130" y="108">Browser mic or text</text>
+<text x="480" y="108">FastAPI WebSocket</text>
+<text x="860" y="108">Sarvam saaras:v4</text>
+<text x="1377" y="98">Gemini 3.5 Flash-Lite, function calling</text>
+<text x="1377" y="128">OpenAI backup with mid-call failover</text>
+<text x="860" y="348">Sarvam bulbul</text>
+<text x="1228" y="338">Who to call, what,</text>
+<text x="1228" y="366">how much</text>
+<text x="1525" y="348">Deterministic rules</text>
+<text x="130" y="576">Outcomes, tasks</text>
+<text x="480" y="576">Mock API, idempotent</text>
+<text x="860" y="576">Outbox, retries</text>
+<text x="1377" y="576">Workbook, orders, tasks, call log, outbox</text>
+</g>
+<g fill="none" stroke="#475569" stroke-width="2.5">
+<path d="M264 85 H326" marker-start="url(#ah2)" marker-end="url(#ah2)"/>
+<path d="M630 85 H696" marker-end="url(#ah2)"/>
+<path d="M1020 85 H1086" marker-end="url(#ah2)"/>
+<path d="M1120 150 V205 H860 V256" marker-end="url(#ah2)"/>
+<path d="M700 325 H480 V154" marker-end="url(#ah2)"/>
+<path d="M1228 260 V154" marker-end="url(#ah2)"/>
+<path d="M1525 256 V154" marker-start="url(#ah2)" marker-end="url(#ah2)"/>
+<path d="M1525 390 V486" marker-end="url(#ah2)"/>
+<path d="M1228 490 V394" marker-end="url(#ah2)"/>
+<path d="M1090 550 H1024" marker-end="url(#ah2)"/>
+<path d="M700 550 H634" marker-end="url(#ah2)"/>
+<path d="M1377 610 V640 H130 V614" marker-end="url(#ah2)"/>
+</g>
+<g font-family="Inter, Arial, sans-serif" font-size="22" fill="#475569">
+<text x="663" y="70" text-anchor="middle">audio</text>
+<text x="1053" y="70" text-anchor="middle">text</text>
+<text x="990" y="196" text-anchor="middle">reply</text>
+<text x="590" y="312" text-anchor="middle">audio</text>
+<text x="1240" y="214">brief</text>
+<text x="1537" y="214">tool calls</text>
+<text x="1513" y="446" text-anchor="end">orders, tasks</text>
+<text x="750" y="668" text-anchor="middle">reads every outcome</text>
+</g>
+</svg>
+<aside>Orange is the model, blue is the deterministic engine. Providers sit behind two files, llm.py for Gemini and llm_failover.py for the OpenAI backup. Orders are queued in the same database write that saves them, so a distributor outage loses nothing. Latency per turn today is about 3.5 to 4.5 seconds; production needs streaming at every stage to get under 1.5.</aside>
+</section>

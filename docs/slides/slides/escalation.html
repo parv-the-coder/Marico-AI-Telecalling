@@ -1,0 +1,18 @@
+<section id="escalation">
+<p class="eyebrow">C · Business logic: when a person takes over</p>
+<h2 style="margin-bottom:28px">Every exit leaves a task, never a dead end</h2>
+<table class="compact">
+<tr><th style="width:560px">Situation</th><th>What Meera does</th><th style="width:330px">Task created</th></tr>
+<tr><td class="k">Retailer asks for a person</td><td>Agrees at once and ends the call</td><td class="code-cell">ESCALATION</td></tr>
+<tr><td class="k">Complaint about a past order</td><td>Apologises, takes details, then gently asks about today’s order</td><td class="code-cell">COMPLAINT</td></tr>
+<tr><td class="k">Discount, scheme or credit request</td><td>Says she can’t offer one and continues</td><td class="code-cell">DISCOUNT_REQUEST</td></tr>
+<tr><td class="k">Returns, new outlet, legal</td><td>Says a person will call</td><td class="code-cell">ESCALATION</td></tr>
+<tr><td class="k">Busy, or refuses today</td><td>Asks once for a time, then ends politely</td><td class="code-cell">CALLBACK with time</td></tr>
+<tr><td class="k">Wrong number</td><td>Reveals nothing about the account</td><td class="code-cell">WRONG_CONTACT</td></tr>
+<tr><td class="k">“Don’t call again”</td><td>Apologises and ends the call</td><td class="code-cell">DO_NOT_CALL</td></tr>
+<tr><td class="k">Competitor or market information</td><td>Notes it</td><td class="code-cell">MARKET_INSIGHT</td></tr>
+<tr><td class="k">Model unavailable mid-call</td><td>Promises a call back</td><td class="code-cell">CALLBACK in 30 min</td></tr>
+<tr><td class="k">Distributor rejects, or down after 5 tries</td><td>Order held; the AI doesn’t call again</td><td class="code-cell">ESCALATION to rep</td></tr>
+</table>
+<aside>In production an ESCALATION during working hours should transfer the call live to the territory sales officer. Today it is a task in the sales team’s queue on the dashboard.</aside>
+</section>

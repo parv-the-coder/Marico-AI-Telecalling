@@ -1,0 +1,13 @@
+<section id="production">
+<p class="eyebrow">B · Production architecture</p>
+<h2>From prototype to 5 lakh calls a day: what changes</h2>
+<div class="grid3">
+<div class="card rise"><h3><span class="blue">01</span>&nbsp; Telephony and dialler</h3><p class="small">SIP trunks from two or more carriers. Pacing and retries inside the retailer’s window; DLT and do-not-call rules.</p></div>
+<div class="card rise d1"><h3><span class="blue">02</span>&nbsp; Streaming voice</h3><p class="small">Speech, model and voice streamed sentence by sentence: under 1.5 s voice to voice. Stateless workers.</p></div>
+<div class="card rise d2"><h3><span class="blue">03</span>&nbsp; Model capacity</h3><p class="small">3–4× fewer tokens with prompt caching. Provisioned throughput from two providers; failover already built.</p></div>
+<div class="card rise d3"><h3><span class="blue">04</span>&nbsp; Data</h3><p class="small">Daily secondary-sales feed from distributor systems and live stock through an API, cached for minutes.</p></div>
+<div class="card rise d4"><h3><span class="blue">05</span>&nbsp; Distributor integration</h3><p class="small">One adaptor per distributor system behind the same idempotent outbox. Confirmation by SMS or WhatsApp.</p></div>
+<div class="card rise d5"><h3><span class="blue">06</span>&nbsp; Operations</h3><p class="small">Record every call. Re-run the scenario suite on every prompt or model change. Review sampled calls daily.</p></div>
+</div>
+<aside>Workers mostly relay audio to APIs, so CPU need is modest: about 50 to 100 calls per 4-vCPU worker, so 50 to 100 workers at peak on Kubernetes, with call state in Redis. That is an assumption to load-test. At this volume, also test a fine-tuned smaller model self-hosted in India. Retailer-to-distributor mapping should come from master data, not city.</aside>
+</section>

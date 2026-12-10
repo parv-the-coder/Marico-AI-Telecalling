@@ -1,0 +1,13 @@
+<section id="sp-integrations">
+<p class="eyebrow">Key integrations</p>
+<h2 style="margin-bottom:36px">Four integrations built, two more needed for live calls</h2>
+<div class="grid3">
+<div class="card code rise"><p class="pill b">Built · mock API</p><h3>Distributor order systems</h3><p class="small">Order queued in the same write that saves it; order ID as idempotency key; retried for 30 minutes, then a task for the rep.</p></div>
+<div class="card code rise d1"><p class="pill b">Built · live APIs</p><h3>Speech and language models</h3><p class="small">Sarvam for speech in and out; Gemini with an OpenAI backup that takes over mid-call if Gemini fails.</p></div>
+<div class="card code rise d2"><p class="pill b">Built · workbook</p><h3>Sales history and stock</h3><p class="small">Retailers, products, purchases, distributor stock and preferences. Stock is re-checked when the order is confirmed.</p></div>
+<div class="card code rise d3"><p class="pill b">Built · dashboard</p><h3>Sales team queue</h3><p class="small">Callbacks, complaints, discount requests and escalations become tasks with a reason and a due time.</p></div>
+<div class="card rise d4"><p class="pill">Needed for pilot</p><h3>Telephony</h3><p class="small">SIP carriers and a dialler, DLT registration, do-not-call scrubbing and call recording.</p></div>
+<div class="card rise d5"><p class="pill">Needed for pilot</p><h3>Retailer confirmation</h3><p class="small">WhatsApp or SMS with the order, the distributor’s reference and the delivery date, both already stored.</p></div>
+</div>
+<aside>At pilot the workbook is replaced by the daily secondary-sales feed from distributor systems and a live stock API cached for a few minutes, and the sales team queue is pushed into the existing SFA or CRM, with live transfer of escalations to the territory sales officer during working hours. The mock distributor API is POST /v1/distributors/{id}/orders; a real system needs only an adaptor behind the same outbox.</aside>
+</section>

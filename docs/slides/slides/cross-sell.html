@@ -1,0 +1,32 @@
+<section id="cross-sell">
+<p class="eyebrow">C · Business logic: cross-sell and trade-up</p>
+<h2 style="margin-bottom:36px">One new product per call, offered once</h2>
+<div class="row" style="gap:40px;align-items:flex-start">
+<div class="col" style="width:900px">
+<div class="card rise">
+<h3>Cross-sell: never bought, at least 5 in stock</h3>
+<table class="compact">
+<tr><td class="code-cell" style="width:110px">+2</td><td>the workbook’s cross-sell tag points to it and the purchase history agrees</td></tr>
+<tr><td class="code-cell">+1</td><td>it is from one of their preferred brands</td></tr>
+<tr><td class="code-cell">+1.5 ×</td><td>share of similar outlets that stock it</td></tr>
+</table>
+<p class="small" style="margin-top:16px">R002 gets <span class="strong">Parachute Hair Cream 100 g × 5</span>: they like Parachute and 48% of similar kirana stores stock it.</p>
+</div>
+<div class="card rise d1">
+<h3>Trade-up when there is no cross-sell</h3>
+<p class="small">A bigger pack of something they already buy small, such as Parachute 200 ml to 500 ml: cheaper per ml in all 6 pairs.</p>
+</div>
+</div>
+<div class="col" style="width:724px">
+<div class="card code rise d2">
+<p class="tag">Enforced in code</p>
+<p class="small">In tests the model skipped the suggestion in <span class="strong">6 of 10</span> order calls. The engine now declines the first read-back once until it is made. It never blocks twice, so the pitch can’t repeat.</p>
+</div>
+<div class="grid2 rise d3">
+<div class="card"><p class="num o">90 / 97</p><p class="small">retailers have a cross-sell; median trial ₹608</p></div>
+<div class="card"><p class="num o">48</p><p class="small">have a trade-up; median ₹880</p></div>
+</div>
+</div>
+</div>
+<aside>The suggestion comes just before the read-back, after the retailer has ordered what they need. If declined it is dropped, and the agent never pitches to a busy or unhappy retailer. The workbook tag only counts when the history agrees: 20 tags contradict the purchase history.</aside>
+</section>

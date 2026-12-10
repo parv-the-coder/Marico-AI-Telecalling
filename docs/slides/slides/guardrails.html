@@ -1,0 +1,20 @@
+<section id="guardrails">
+<p class="eyebrow">B · Already built</p>
+<h2 style="margin-bottom:36px">Guardrails a model can’t talk around</h2>
+<div class="row" style="gap:48px;align-items:flex-start">
+<table style="width:1040px">
+<tr><th style="width:250px">Check</th><th>What the order engine does</th></tr>
+<tr><td class="k">Evidence</td><td>Product, pack and quantity must appear in what speech recognition heard, not in the model’s summary</td></tr>
+<tr><td class="k">Units</td><td>“10 boxes” is never guessed into pieces: the agent asks how many</td></tr>
+<tr><td class="k">Stock and MOQ</td><td>Checked on every line, and again at confirmation</td></tr>
+<tr><td class="k">Read-back</td><td>Confirmation is refused unless the latest version was read back</td></tr>
+<tr><td class="k">Price</td><td>Billing price only; a discount request becomes a task for a person</td></tr>
+<tr><td class="k">Failover</td><td>Gemini retries, then OpenAI takes over mid-call; with no model, Meera promises a call back</td></tr>
+</table>
+<div class="col" style="width:576px">
+<div class="card code rise d1"><p class="tag">Caught live</p><p class="small">In a Tamil call the retailer asked for <span class="strong">Parachute 500 ml</span>. The model swapped in Nihar from the call brief. The engine refused, since the retailer never said “Nihar”, and the agent asked again.</p></div>
+<div class="card rise d2"><p class="num o">4</p><p class="small">wrong lines blocked in the latest scripted runs: a quantity never said, an ambiguous pack, an unclear unit, more than the stock.</p></div>
+</div>
+</div>
+<aside>The point for evaluators: these are not prompt instructions, they are code. When the model is wrong, the engine returns a refusal with a reason, and the model turns that into a question to the retailer.</aside>
+</section>

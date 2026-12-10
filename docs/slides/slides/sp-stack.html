@@ -1,0 +1,17 @@
+<section id="sp-stack">
+<p class="eyebrow">Technology stack</p>
+<h2 style="margin-bottom:28px">Python core, Sarvam speech, Gemini with an OpenAI backup</h2>
+<table class="compact stack">
+<tr><th style="width:270px">Layer</th><th style="width:820px">Prototype (built and tested)</th><th>Production</th></tr>
+<tr><td class="k">Call channel</td><td>Browser mic over a WebSocket; FastAPI and Uvicorn</td><td>SIP trunks from 2+ carriers, a dialler</td></tr>
+<tr><td class="k">Speech to text</td><td>Sarvam saaras:v4, language detected per utterance, 0.3–0.6 s</td><td>Sarvam real-time streaming</td></tr>
+<tr><td class="k">Language model</td><td><span class="orange strong">Gemini 3.5 Flash-Lite</span> with function calling over 9 tools; <span class="orange strong">OpenAI gpt-4.1-mini</span> backup with mid-call failover</td><td>Reserved capacity, prompt caching</td></tr>
+<tr><td class="k">Text to speech</td><td>Sarvam bulbul:v4-flash for Hindi and English, bulbul:v3 for Tamil</td><td>Streamed; fixed phrases cached</td></tr>
+<tr><td class="k">Business logic</td><td><span class="blue strong">Order engine, recommender, product matcher</span>: plain Python</td><td>Same code, as a stateless service</td></tr>
+<tr><td class="k">Data</td><td>SQLite, loaded from the Excel workbook with pandas and openpyxl</td><td>Postgres; Redis for call state</td></tr>
+<tr><td class="k">Distributor hand-off</td><td>Outbox with a retry worker; httpx client; mock order API</td><td>One adaptor per distributor system</td></tr>
+<tr><td class="k">Quality and ops</td><td>Outcomes dashboard; 100 pytest tests; 24-scenario evaluator</td><td>Recordings, QA sampling, evaluator</td></tr>
+</table>
+<p class="note" style="margin-top:32px">Each provider sits behind one file (llm.py, llm_failover.py, speech.py). Swapping one is re-checked by the 24 scripted scenarios.</p>
+<aside>Python 3.12 throughout. The providers are isolated: llm.py for Gemini, llm_failover.py for the OpenAI-compatible backup (Groq also works), speech.py for Sarvam. Swapping a provider touches one file and is re-checked by the 24 scripted scenarios. In production the voice workers would run on a framework such as Pipecat or LiveKit Agents, on Kubernetes.</aside>
+</section>

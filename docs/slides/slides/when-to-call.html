@@ -1,0 +1,18 @@
+<section id="when-to-call">
+<p class="eyebrow">C · Business logic: who to call</p>
+<h2>Call a retailer when their stock is likely running out</h2>
+<div class="row" style="gap:48px;align-items:flex-start">
+<div class="col" style="width:1000px">
+<p class="formula rise"><b>daily rate</b> = average monthly quantity ÷ 30<br><b>on hand</b> = last order − daily rate × days since that order<br><b>due</b> when days of cover are within the retailer’s purchase cycle</p>
+<p class="formula o rise d1"><b>priority</b> = expected basket value (₹ ’000)<br>&nbsp;&nbsp;× (1 + 0.5 × share of due lines likely empty on the shelf)<br>&nbsp;&nbsp;+ 10 if a callback was promised</p>
+<p class="small rise d2">Value at stake goes first, boosted for stores that are probably losing sales now. Each entry carries the retailer’s preferred calling window. Do-not-call retailers are never dialled.</p>
+</div>
+<div class="card rise d3" style="width:616px">
+<p class="tag o">Data note</p>
+<p class="num">97 of 100</p>
+<p class="small">retailers qualify today. The snapshot’s median time since last order is 26 days, against a cycle of about 15.</p>
+<p class="small" style="margin-top:16px">With live data a retailer comes due about once per cycle: <span class="strong">6–7% of outlets a day.</span> That is the arithmetic behind the 5 lakh a day sizing.</p>
+</div>
+</div>
+<aside>All of this is deterministic code in recommender.py with thresholds in config.py. The model never decides who is called or what is suggested; it voices a brief that this logic produces.</aside>
+</section>

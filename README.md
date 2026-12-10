@@ -3,8 +3,17 @@
 An AI sales agent that calls General Trade retailers, recommends products from
 their purchase history, checks distributor stock, and captures a confirmed order.
 
-Architecture, business logic, business impact and roadmap (deliverables B–E):
-[docs/solution.md](docs/solution.md). Live demo runbook, including the six surprise
+Submission documents:
+
+| Document | PDF | Present in a browser |
+|---|---|---|
+| Solution presentation (5 slides: architecture, technology stack, key integrations) | [PDF](docs/solution-presentation.pdf) | [HTML](docs/solution-presentation.html) |
+| Scalability approach (3 slides: pilot to 5 lakh retailers, geographies and languages) | [PDF](docs/scalability-approach.pdf) | [HTML](docs/scalability-approach.html) |
+| Full write-up: architecture, business logic, business impact and roadmap | [PDF](docs/solution.pdf) | [Markdown](docs/solution.md) |
+| Longer 19-slide deck covering everything above, for a walkthrough | [PDF](docs/slides.pdf) | [HTML](docs/slides.html) |
+
+The HTML decks work offline: arrow keys to move, N for speaker notes, F for full screen. All decks are built from
+[docs/slides/](docs/slides/) with `python3 docs/slides/build.py`. Live demo runbook, including the six surprise
 scenarios: [docs/demo.md](docs/demo.md).
 
 ## Layout

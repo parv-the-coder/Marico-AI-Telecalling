@@ -1,0 +1,18 @@
+<section id="sp-logic">
+<p class="eyebrow">Business logic and impact</p>
+<h2 style="margin-bottom:36px">Code decides who to call, what to suggest and what is allowed</h2>
+<div class="grid3">
+<div class="card code rise"><p class="tag">Who to call</p><p class="small">When estimated stock won’t last the purchase cycle. Ranked by basket value, boosted if the shelf is likely empty. Only in the retailer’s calling window.</p></div>
+<div class="card code rise d1"><p class="tag">What and how much</p><p class="small">Daily rate × (cycle + 3 days) − on hand, at least the MOQ and at most the stock. One cross-sell of a product never bought, or one trade-up, per call.</p></div>
+<div class="card code rise d2"><p class="tag">Guardrails in code</p><p class="small">Product, pack and quantity must be in what the retailer said. Stock and MOQ on every line. Read-back before confirming. Billing price only.</p></div>
+</div>
+<div class="spacer"></div>
+<div class="grid4 rise d3">
+<div class="card"><p class="num o" style="font-size:52px">~₹120</p><p class="small">extra order value per connected call from cross-sell</p></div>
+<div class="card"><p class="num o" style="font-size:52px">₹8–13</p><p class="small">cost per order, against ~₹16 a call for a human telecaller</p></div>
+<div class="card"><p class="num o" style="font-size:52px">51%</p><p class="small">of due lines likely already empty: call earlier</p></div>
+<div class="card"><p class="num o" style="font-size:52px">0</p><p class="small">dead ends: every exit becomes a task for a person</p></div>
+</div>
+<p class="note" style="margin-top:24px">Cross-sell value: 20% uptake (assumed) × ₹608 median trial order. Real uplift is measured in the pilot against a control group.</p>
+<aside>The model never decides who is called or what is suggested: it voices a brief that the recommender produces, and every commitment goes through a tool the order engine checks. Cost per order is about 5 rupees a call at a 40 to 60 percent order rate; the human telecaller figure assumes 25,000 rupees a month and about 60 connected calls a day.</aside>
+</section>
