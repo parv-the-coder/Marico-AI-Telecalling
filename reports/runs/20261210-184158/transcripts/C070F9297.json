@@ -1,0 +1,69 @@
+{
+  "call_id": "C070F9297",
+  "retailer_id": "R002",
+  "outcome": "CALLBACK_SCHEDULED",
+  "order_id": null,
+  "languages": [
+    "Hindi"
+  ],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "Namaste sir, main Marico se AI assistant Meera bol rahi hoon. Kya meri baat Modern Kirana Store se ho rahi hai?",
+      "language": "Hindi"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Haan ji, main hi bol raha hoon."
+    },
+    {
+      "speaker": "agent",
+      "text": "Maaf kijiye ji, line saaf nahi hai. Main thodi der mein dobara call karti hoon.",
+      "language": "Hindi"
+    }
+  ],
+  "events": [
+    {
+      "t": "2026-12-10T18:42:02",
+      "event": "task",
+      "task_id": "T-CA4D16A2",
+      "task_type": "CALLBACK"
+    }
+  ],
+  "llm_usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "failed": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,",
+      "latency_s": 0.2
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.2,
+      "promptTokenCount": 4069,
+      "candidatesTokenCount": 28,
+      "totalTokenCount": 4097,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4069
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "failed": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,",
+      "latency_s": 0.24
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "failed": "quota_wait_too_long",
+      "latency_s": 0.0
+    },
+    {
+      "model": "gemini-flash-lite-latest",
+      "failed": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,",
+      "latency_s": 0.18
+    }
+  ]
+}

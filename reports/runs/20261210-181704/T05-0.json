@@ -1,0 +1,91 @@
+{
+  "id": "T05",
+  "name": "Tamil to English switch",
+  "tests": "language switch from Tamil",
+  "retailer_id": "R031",
+  "language": "Tamil",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "switch_language(English) called",
+      "passed": true,
+      "detail": "1 calls"
+    },
+    {
+      "check": "English after the switch",
+      "passed": true,
+      "detail": "Sure, I've added 10 pieces of Parachute Coconut Oil 500 ml. Also, many mini-mart"
+    },
+    {
+      "check": "order == {'P007': 5, 'P001': 10}",
+      "passed": true,
+      "detail": "got {'P007': 5, 'P001': 10}"
+    }
+  ],
+  "outcome": "ORDER_PLACED",
+  "order": {
+    "P007": 5,
+    "P001": 10
+  },
+  "tasks": [],
+  "turns": 7,
+  "seconds": 60.8,
+  "llm_requests": 13,
+  "llm_failed_attempts": 0,
+  "llm_errors": [],
+  "avg_turn_latency_s": 8.68,
+  "max_turn_latency_s": 39.62,
+  "avg_model_latency_s": 1.62,
+  "input_tokens": 62521,
+  "output_tokens": 464,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "வணக்கம், நான் மேரிகோவின் AI விற்பனை உதவியாளர் பேசுறேன். முகமது கிரானா ஸ்டோர்ல இருந்து பேசுறீங்களா?",
+      "tools": []
+    },
+    {
+      "retailer": "ஆமா, நான் தான் பேசுறேன்.",
+      "agent": "உங்களிடம் பேச இரண்டு நிமிடம் இருக்கா?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "சரி, சொல்லுங்க.",
+      "agent": "வியாபாரம் எப்படி போகுது சார்? போன தடவை Parachute Hair Cream 100 g 26 பீஸ் எடுத்தீங்க, இப்போ ஸ்டாக் எப்படி இருக்கு சார், பத்து பீஸ் சேர்த்துக்கலாமா?",
+      "tools": []
+    },
+    {
+      "retailer": "Saffola Gold 5 litre 5 வேணும்.",
+      "agent": "சரிங்க சார், Saffola Gold 5 litre அஞ்சு பீஸ் சேர்த்துட்டேன். Parachute Hair Cream 100 g பத்து பீஸ் சேர்த்துக்கலாமா?",
+      "tools": [
+        "set_item({\"mode\": \"set\", \"quantity\": 5, \"sku\": \"P007\", \"unit\": \"piece\", \"said\": \"Saffola Gold 5 litre 5 வேணும்\", \"source\": \"retailer\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Can we talk in English? Add 10 pieces of Parachute 500 ml too.",
+      "agent": "Sure, I've added 10 pieces of Parachute Coconut Oil 500 ml. Also, many mini-marts like yours keep Saffola Oats 1 kg, would you like to try 5 packs of it?",
+      "tools": [
+        "switch_language({\"language\": \"English\"}) -> ok",
+        "set_item({\"sku\": \"P001\", \"unit\": \"piece\", \"mode\": \"set\", \"quantity\": 10, \"source\": \"retailer\", \"said\": \"Add 10 pieces of Parachute 500 ml too\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "No, that's all.",
+      "agent": "Let me read back your order: 5 packs of Saffola Gold 5 litre, and 10 pieces of Parachute Coconut Oil 500 ml. The total is Rs 5,860. Shall I confirm this?",
+      "tools": [
+        "read_back_order({}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Yes, please confirm.",
+      "agent": "Thank you, your order is confirmed and the distributor will deliver it soon. Goodbye!",
+      "tools": [
+        "confirm_order({\"retailer_said\": \"Yes, please confirm.\"}) -> ok",
+        "end_call({\"note\": \"Order placed successfully for Saffola Gold 5 litre and Parachute Coconut Oil 500 ml, total Rs 5860.\", \"outcome\": \"ORDER_PLACED\"}) -> ok"
+      ]
+    }
+  ],
+  "repeat": 0
+}

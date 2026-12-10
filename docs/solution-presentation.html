@@ -227,7 +227,7 @@ body.check * { animation: none !important; }
 </div>
 <div class="grid4 rise d4" style="margin-top:32px">
 <div class="card" style="padding:28px 32px"><p class="num b" style="font-size:56px">24 / 24</p><p class="small">scripted test calls pass against the real model</p></div>
-<div class="card" style="padding:28px 32px"><p class="num b" style="font-size:56px">100</p><p class="small">automated tests pass, no API keys needed</p></div>
+<div class="card" style="padding:28px 32px"><p class="num b" style="font-size:56px">101</p><p class="small">automated tests pass, no API keys needed</p></div>
 <div class="card" style="padding:28px 32px"><p class="num o" style="font-size:56px">3</p><p class="small">languages spoken today: Hindi, Tamil, English</p></div>
 <div class="card" style="padding:28px 32px"><p class="num o" style="font-size:56px">₹3.5–6</p><p class="small">per connected call at list prices</p></div>
 </div>
@@ -322,7 +322,7 @@ body.check * { animation: none !important; }
 <tr><td class="k">Business logic</td><td><span class="blue strong">Order engine, recommender, product matcher</span>: plain Python</td><td>Same code, as a stateless service</td></tr>
 <tr><td class="k">Data</td><td>SQLite, loaded from the Excel workbook with pandas and openpyxl</td><td>Postgres; Redis for call state</td></tr>
 <tr><td class="k">Distributor hand-off</td><td>Outbox with a retry worker; httpx client; mock order API</td><td>One adaptor per distributor system</td></tr>
-<tr><td class="k">Quality and ops</td><td>Outcomes dashboard; 100 pytest tests; 24-scenario evaluator</td><td>Recordings, QA sampling, evaluator</td></tr>
+<tr><td class="k">Quality and ops</td><td>Outcomes dashboard; 101 pytest tests; 24-scenario evaluator</td><td>Recordings, QA sampling, evaluator</td></tr>
 </table>
 <p class="note" style="margin-top:32px">Each provider sits behind one file (llm.py, llm_failover.py, speech.py). Swapping one is re-checked by the 24 scripted scenarios.</p>
 <aside>Python 3.12 throughout. The providers are isolated: llm.py for Gemini, llm_failover.py for the OpenAI-compatible backup (Groq also works), speech.py for Sarvam. Swapping a provider touches one file and is re-checked by the 24 scripted scenarios. In production the voice workers would run on a framework such as Pipecat or LiveKit Agents, on Kubernetes.</aside>

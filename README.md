@@ -55,7 +55,11 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m marico_agent.evaluate                 # all scenarios (~25 min on the free tier)
 .venv/bin/python -m marico_agent.evaluate --only CS04,CS07
 .venv/bin/python -m marico_agent.evaluate --rerun-failed
+.venv/bin/python -m marico_agent.evaluate --combine        # report: latest result of every scenario, no calls
 ```
+
+The test report, [reports/scenario_report.md](reports/scenario_report.md), shows the latest scored result of each
+scenario and the history of every run.
 
 In a call, type `/order` to see the current order, `/brief` to see what the agent knows, and `/quit` to hang up.
 Transcripts are saved to `data/transcripts/`.
@@ -99,7 +103,7 @@ today's call plan and the data issues found. Its source picker switches between 
 (each `evaluate` run writes `reports/runs/<run>/calls.db`). To import older runs:
 
 ```bash
-.venv/bin/python -m marico_agent.dashboard import reports/runs/2026120[789]-* --name combined-20261209
+.venv/bin/python -m marico_agent.dashboard import reports/runs/2026120[789]-* reports/runs/20261210-* --name combined-20261210
 ```
 
 To demo a distributor outage, use the dashboard's Offline/Online buttons, place an order, and watch it retry.

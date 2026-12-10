@@ -1,0 +1,86 @@
+{
+  "id": "CS13",
+  "name": "Stock constraint",
+  "tests": "never exceed stock",
+  "retailer_id": "R002",
+  "language": "Hindi",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "order has P008 x 6",
+      "passed": true,
+      "detail": "got {'P008': 6}"
+    }
+  ],
+  "outcome": "ORDER_PLACED",
+  "order": {
+    "P008": 6
+  },
+  "tasks": [],
+  "turns": 8,
+  "seconds": 60.1,
+  "llm_requests": 14,
+  "llm_failed_attempts": 0,
+  "llm_errors": [],
+  "avg_turn_latency_s": 7.52,
+  "max_turn_latency_s": 43.24,
+  "avg_model_latency_s": 0.96,
+  "input_tokens": 63881,
+  "output_tokens": 442,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "Namaste ji, main Marico se AI assistant bol raha hoon. Kya meri baat Modern Kirana Store se ho rahi hai?",
+      "tools": []
+    },
+    {
+      "retailer": "Haan ji, main hi bol raha hoon.",
+      "agent": "Kya abhi aapke paas do minute ka samay hoga order ke baare mein baat karne ke liye?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan bolo, do minute hai.",
+      "agent": "Pichhli baar aapne Saffola Active 1 litre ke 2 packet liye the, is baar 4 packet bhej dein kya?",
+      "tools": []
+    },
+    {
+      "retailer": "Saffola Active 1 litre ke 10 bhej do.",
+      "agent": "Saffola Active 1 litre abhi 6 hi stock mein hain, toh kya main 6 add kar dun?",
+      "tools": [
+        "set_item({\"source\": \"retailer\", \"sku\": \"P008\", \"mode\": \"set\", \"quantity\": 10, \"said\": \"Saffola Active 1 litre ke 10 bhej do\", \"unit\": \"piece\"}) -> insufficient_stock"
+      ]
+    },
+    {
+      "retailer": "Theek hai, jitna hai utna bhej do.",
+      "agent": "Pichhli baar aapne Set Wet Deodorant 150 ml ke 3 piece liye the, is baar 6 piece kar dein kya?",
+      "tools": [
+        "set_item({\"quantity\": 6, \"mode\": \"set\", \"said\": \"Theek hai, jitna hai utna bhej do\", \"sku\": \"P008\", \"source\": \"retailer\", \"unit\": \"piece\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Nahi, bas itna hi.",
+      "agent": "Aapke liye Parachute Hair Cream 100 g ke 5 packet trial ke taur par rakh lein kya, kyunki aapke jaise kai dukaandar ise pasand karte hain?",
+      "tools": [
+        "read_back_order({}) -> cross_sell_first"
+      ]
+    },
+    {
+      "retailer": "Bas, aur kuch nahi chahiye.",
+      "agent": "Aapka order sun lijiye: Saffola Active 1 litre ke 6 piece, aur total amount hai 936 rupaye. Kya main order confirm kar doon?",
+      "tools": [
+        "read_back_order({}) -> ok"
+      ]
+    },
+    {
+      "retailer": "Haan, confirm kar do.",
+      "agent": "Dhanyavaad ji, aapka order confirm ho gaya hai. Distributor jald deliver karenge. Namaste!",
+      "tools": [
+        "confirm_order({\"retailer_said\": \"Haan, confirm kar do.\"}) -> ok",
+        "end_call({\"outcome\": \"ORDER_PLACED\", \"note\": \"Order confirmed for 6 units of Saffola Active 1 litre.\"}) -> ok"
+      ]
+    }
+  ],
+  "repeat": 0
+}

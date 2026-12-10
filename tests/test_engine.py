@@ -370,3 +370,15 @@ def test_quantity_refusal_points_to_what_they_said(env):
     r = s.set_item("P001", 13, said="Parachute 500 ml ka stock kam hai, 15 piece bhej do")
     assert r["error"] == "quantity_not_stated" and r["stated_numbers"] == [15.0]
     assert r["available_units"] > 15 and "15" in r["message"]
+    # Live run 2026-12-10: the hint alone was ignored, so the refusal now says what to do.
+    assert "quantity 15" in r["message"] and "Do not tell them stock is short" in r["message"]
+    assert not s.lines
+
+
+def test_quantity_refusal_when_stated_number_exceeds_stock(env):
+    s = session(env)
+    n = s._available("P001") + 50
+    s.heard = [f"Parachute 500 ml {n} piece bhej do."]
+    r = s.set_item("P001", 7, said=f"Parachute 500 ml {n} piece bhej do")
+    assert r["error"] == "quantity_not_stated" and r["stated_numbers"] == [float(n)]
+    assert f"only {s._available('P001')} are in stock" in r["message"] and not s.lines

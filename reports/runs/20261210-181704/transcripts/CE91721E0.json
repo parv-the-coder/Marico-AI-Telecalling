@@ -1,0 +1,451 @@
+{
+  "call_id": "CE91721E0",
+  "retailer_id": "R002",
+  "outcome": "ORDER_PLACED",
+  "order_id": "ORD-20261210-3B3397",
+  "languages": [
+    "Hindi"
+  ],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "Namaste ji, main Marico se ek AI sales assistant hoon. Kya meri baat Modern Kirana Store se ho rahi hai?",
+      "language": "Hindi"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Haan ji, main hi bol raha hoon."
+    },
+    {
+      "speaker": "agent",
+      "text": "Kya abhi aapke paas do minute hain baat karne ke liye?",
+      "language": "Hindi"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Haan bolo, do minute hai."
+    },
+    {
+      "speaker": "agent",
+      "text": "Pichhli baar aapne Saffola Active 1 litre ke 2 packet liye the, is baar 4 bhej dein kya?",
+      "language": "Hindi"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Parachute 500 ml ke 12 aur 200 ml ke 6 bhej do."
+    },
+    {
+      "speaker": "agent",
+      "text": "Parachute Hair Cream 100 g kaafi chal rahi hai, iske 5 piece rakh lein kya trial ke liye?",
+      "language": "Hindi"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Nahi, bas itna hi."
+    },
+    {
+      "speaker": "agent",
+      "text": "Aapke order mein Parachute Coconut Oil 500 ml ke 12 piece aur Parachute Coconut Oil 200 ml ke 6 piece hain, total ₹2616 ho gaye, kya ise confirm kar dein?",
+      "language": "Hindi"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Nahi, 500 ml ke 12 nahi, 15 chahiye."
+    },
+    {
+      "speaker": "agent",
+      "text": "Aapke order mein Parachute Coconut Oil 500 ml ke 15 piece aur Parachute Coconut Oil 200 ml ke 6 piece hain, total ₹3144 ho gaye, kya ise confirm kar dein?",
+      "language": "Hindi"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Haan, ab sahi hai. Confirm kar do."
+    },
+    {
+      "speaker": "agent",
+      "text": "Shukriya ji, aapka order confirm ho gaya hai aur distributor se jald hi delivery mil jayegi. Dhanyawad!",
+      "language": "Hindi"
+    }
+  ],
+  "events": [
+    {
+      "t": "2026-12-10T18:21:10",
+      "event": "identity",
+      "confirmed": true
+    },
+    {
+      "t": "2026-12-10T18:21:15",
+      "event": "find_product",
+      "query": "Parachute coconut oil",
+      "pack_size": "500 ml",
+      "status": "matched"
+    },
+    {
+      "t": "2026-12-10T18:21:16",
+      "event": "set_item",
+      "sku": "P001",
+      "qty": 12,
+      "mode": "set"
+    },
+    {
+      "t": "2026-12-10T18:21:17",
+      "event": "find_product",
+      "query": "Parachute coconut oil",
+      "pack_size": "200 ml",
+      "status": "matched"
+    },
+    {
+      "t": "2026-12-10T18:21:18",
+      "event": "set_item",
+      "sku": "P002",
+      "qty": 6,
+      "mode": "set"
+    },
+    {
+      "t": "2026-12-10T18:21:23",
+      "event": "read_back",
+      "version": 2
+    },
+    {
+      "t": "2026-12-10T18:21:25",
+      "event": "set_item",
+      "sku": "P001",
+      "qty": 15,
+      "mode": "set"
+    },
+    {
+      "t": "2026-12-10T18:22:05",
+      "event": "read_back",
+      "version": 3
+    },
+    {
+      "t": "2026-12-10T18:22:08",
+      "event": "order_placed",
+      "order_id": "ORD-20261210-3B3397"
+    }
+  ],
+  "llm_usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 0.94,
+      "promptTokenCount": 4069,
+      "candidatesTokenCount": 26,
+      "totalTokenCount": 4095,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4069
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.01,
+      "promptTokenCount": 4106,
+      "candidatesTokenCount": 14,
+      "totalTokenCount": 4120,
+      "cachedContentTokenCount": 2044,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4106
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 2044
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 0.87,
+      "promptTokenCount": 4147,
+      "candidatesTokenCount": 15,
+      "totalTokenCount": 4162,
+      "cachedContentTokenCount": 2093,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4147
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 2093
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.17,
+      "promptTokenCount": 4171,
+      "candidatesTokenCount": 30,
+      "totalTokenCount": 4201,
+      "cachedContentTokenCount": 2137,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4171
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 2137
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.04,
+      "promptTokenCount": 4227,
+      "candidatesTokenCount": 30,
+      "totalTokenCount": 4257,
+      "cachedContentTokenCount": 2166,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4227
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 2166
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 0.94,
+      "promptTokenCount": 4362,
+      "candidatesTokenCount": 59,
+      "totalTokenCount": 4421,
+      "cachedContentTokenCount": 2230,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4362
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 2230
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.01,
+      "promptTokenCount": 4603,
+      "candidatesTokenCount": 30,
+      "totalTokenCount": 4633,
+      "cachedContentTokenCount": 2369,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4603
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 2369
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 0.71,
+      "promptTokenCount": 4736,
+      "candidatesTokenCount": 57,
+      "totalTokenCount": 4793,
+      "cachedContentTokenCount": 2609,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4736
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 2609
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 2.68,
+      "promptTokenCount": 5034,
+      "candidatesTokenCount": 28,
+      "totalTokenCount": 5062,
+      "cachedContentTokenCount": 2748,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 5034
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 2748
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 2.24,
+      "promptTokenCount": 5072,
+      "candidatesTokenCount": 12,
+      "totalTokenCount": 5084,
+      "cachedContentTokenCount": 3040,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 5072
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 3040
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.06,
+      "promptTokenCount": 5292,
+      "candidatesTokenCount": 50,
+      "totalTokenCount": 5342,
+      "cachedContentTokenCount": 3087,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 5292
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 3087
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 0.8,
+      "promptTokenCount": 5363,
+      "candidatesTokenCount": 62,
+      "totalTokenCount": 5425,
+      "cachedContentTokenCount": 3304,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 5363
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 3304
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.03,
+      "promptTokenCount": 5669,
+      "candidatesTokenCount": 12,
+      "totalTokenCount": 5681,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 5669
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 0.81,
+      "promptTokenCount": 5889,
+      "candidatesTokenCount": 50,
+      "totalTokenCount": 5939,
+      "cachedContentTokenCount": 3688,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 5889
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 3688
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 0.93,
+      "promptTokenCount": 5951,
+      "candidatesTokenCount": 28,
+      "totalTokenCount": 5979,
+      "cachedContentTokenCount": 3967,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 5951
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 3967
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.28,
+      "promptTokenCount": 6349,
+      "candidatesTokenCount": 28,
+      "totalTokenCount": 6377,
+      "cachedContentTokenCount": 3970,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 6349
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 3970
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # AI telecalling agent for General Trade: architecture, business logic, impact and roadmap
 
+**Shah Parv** · December 2026
+
 Deliverables B–E of the Marico build challenge. The working prototype (deliverable A) is in this
 repository; `README.md` explains how to run it.
 
@@ -32,7 +34,7 @@ list prices checked in December 2026, converted at ₹88 to the US dollar.
   |---|---|
   | Scripted test calls covering all 19 workbook scenarios plus Tamil and English variants | 24 of 24 pass on their latest run against the real model. The first full run passed 21; each failure found since was fixed and re-tested |
   | Spoken calls end to end (synthesised retailer voice → speech recognition → agent → confirmed order → distributor system), Hindi and Tamil | both placed the correct order and the distributor system accepted it |
-  | Automated tests of the order engine, guardrails, voice server and distributor hand-off | 100, all passing |
+  | Automated tests of the order engine, guardrails, voice server and distributor hand-off | 101, all passing |
   | Speech recognition on Hindi, Tamil and English test lines | exact in every case, 0.3–0.6 s per utterance |
 
 - **Scaling to 5 lakh outlets a day is mostly a telephony, speech and cost problem, not a model

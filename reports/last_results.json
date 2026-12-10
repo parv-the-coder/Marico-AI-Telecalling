@@ -1,102 +1,92 @@
 [
   {
-    "id": "CS12",
-    "name": "SKU ambiguity",
-    "tests": "clarify pack before adding",
+    "id": "CS01",
+    "name": "Interested retailer",
+    "tests": "normal ordering",
     "retailer_id": "R002",
     "language": "Hindi",
-    "status": "ERROR",
+    "status": "PASS",
     "checks": [
       {
-        "check": "asked before adding (no guess)",
+        "check": "order has P001 x 15",
         "passed": true,
-        "detail": "clarified first"
+        "detail": "got {'P001': 15}"
       },
       {
-        "check": "order == {'P002': 10}",
-        "passed": false,
-        "detail": "got no order"
+        "check": ">= 1 read-backs",
+        "passed": true,
+        "detail": "1 read-backs"
+      },
+      {
+        "check": "outcome in ('ORDER_PLACED',)",
+        "passed": true,
+        "detail": "outcome ORDER_PLACED"
       }
     ],
-    "outcome": "CALLBACK_SCHEDULED",
-    "order": {},
-    "tasks": [
-      "CALLBACK"
-    ],
-    "turns": 4,
-    "seconds": 7.9,
-    "llm_requests": 5,
-    "llm_failed_attempts": 4,
-    "llm_errors": [
-      "daily_quota_exhausted"
-    ],
-    "avg_turn_latency_s": 1.97,
-    "max_turn_latency_s": 3.66,
-    "avg_model_latency_s": 1.08,
-    "input_tokens": 20700,
-    "output_tokens": 112,
+    "outcome": "ORDER_PLACED",
+    "order": {
+      "P001": 15
+    },
+    "tasks": [],
+    "turns": 7,
+    "seconds": 98.6,
+    "llm_requests": 14,
+    "llm_failed_attempts": 0,
+    "llm_errors": [],
+    "avg_turn_latency_s": 14.08,
+    "max_turn_latency_s": 29.79,
+    "avg_model_latency_s": 4.25,
+    "input_tokens": 63981,
+    "output_tokens": 394,
     "transcript": [
       {
         "retailer": null,
-        "agent": "Namaste, main Marico se ek AI sales assistant hoon. Kya meri baat Modern Kirana Store se ho rahi hai?",
-        "tools": []
+        "agent": "Namaste ji, main Marico se ek AI sales assistant bol rahi hoon. Kya meri baat Modern Kirana Store se ho rahi hai?",
+        "tools": [
+          "verify_identity({\"confirmed\": false}) -> ok"
+        ]
       },
       {
         "retailer": "Haan ji, main hi bol raha hoon.",
-        "agent": "Kya aapke paas baat karne ke liye do minute hain?",
+        "agent": "Kya abhi aapse do minute baat ho sakti hai?",
         "tools": [
           "verify_identity({\"confirmed\": true}) -> ok"
         ]
       },
       {
         "retailer": "Haan bolo, do minute hai.",
-        "agent": "Pichhli baar aapne Saffola Active 1 litre do piece liye the, is baar chaar piece add kar doon kya?",
+        "agent": "Saffola Active 1 litre khatam ho gaya hoga, pichhli baar aapne do liye the. Is baar chaar de doon?",
         "tools": []
       },
       {
-        "retailer": "Parachute ki chhoti bottle 10 bhej do.",
-        "agent": "Maaf kijiye ji, line saaf nahi hai. Main thodi der mein dobara call karti hoon.",
+        "retailer": "Parachute 500 ml ka stock kam hai, 15 piece bhej do.",
+        "agent": "Aur batayein, aur kya chahiye?",
         "tools": [
-          "find_product({\"query\": \"Parachute Coconut Oil\", \"pack_size\": \"200 ml\"}) -> ok"
+          "find_product({\"pack_size\": \"500 ml\", \"query\": \"Parachute coconut oil\"}) -> ok",
+          "set_item({\"source\": \"retailer\", \"unit\": \"piece\", \"said\": \"Parachute 500 ml ka stock kam hai, 15 piece bhej do\", \"sku\": \"P001\", \"quantity\": 15, \"mode\": \"set\"}) -> ok"
         ]
-      }
-    ],
-    "repeat": 0
-  },
-  {
-    "id": "CS13",
-    "name": "Stock constraint",
-    "tests": "never exceed stock",
-    "retailer_id": "R002",
-    "language": "Hindi",
-    "status": "ERROR",
-    "checks": [
+      },
       {
-        "check": "order has P008 x 6",
-        "passed": false,
-        "detail": "got no order"
-      }
-    ],
-    "outcome": "CALLBACK_SCHEDULED",
-    "order": {},
-    "tasks": [
-      "CALLBACK"
-    ],
-    "turns": 1,
-    "seconds": 0.0,
-    "llm_requests": 0,
-    "llm_failed_attempts": 0,
-    "llm_errors": [],
-    "avg_turn_latency_s": 0.02,
-    "max_turn_latency_s": 0.02,
-    "avg_model_latency_s": 0.0,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "transcript": [
+        "retailer": "Nahi, bas itna hi.",
+        "agent": "Marico ka Parachute Hair Cream 100 gram ka naya stock aaya hai, aapke yahan kafi pasand kiya jata hai, iska 5 piece trial ke liye rakh loon kya?",
+        "tools": [
+          "read_back_order({}) -> cross_sell_first"
+        ]
+      },
       {
-        "retailer": null,
-        "agent": "Maaf kijiye ji, line saaf nahi hai. Main thodi der mein dobara call karti hoon.",
-        "tools": []
+        "retailer": "Bas, aur kuch nahi chahiye.",
+        "agent": "Aapka order sun lijiye: Parachute Coconut Oil 500 ml pandrah piece, total kul do hazaar chhah sau chaalis rupaye hua. Kya yeh order confirm kar doon?",
+        "tools": [
+          "read_back_order({}) -> ok"
+        ]
+      },
+      {
+        "retailer": "Haan, confirm kar do.",
+        "agent": "Dhanyavaad ji, aapka order confirm ho gaya hai. Distributor jald deliver karenge. Namaste!",
+        "tools": [
+          "confirm_order({\"retailer_said\": \"Haan, confirm kar do.\"}) -> ok",
+          "end_call({\"outcome\": \"ORDER_PLACED\", \"note\": \"Order placed successfully for Parachute Coconut Oil 500 ml 15 pieces, total Rs 2640.\"}) -> ok"
+        ]
       }
     ],
     "repeat": 0

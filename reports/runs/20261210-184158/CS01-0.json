@@ -1,0 +1,56 @@
+{
+  "id": "CS01",
+  "name": "Interested retailer",
+  "tests": "normal ordering",
+  "retailer_id": "R002",
+  "language": "Hindi",
+  "status": "ERROR",
+  "checks": [
+    {
+      "check": "order has P001 x 15",
+      "passed": false,
+      "detail": "got no order"
+    },
+    {
+      "check": ">= 1 read-backs",
+      "passed": false,
+      "detail": "0 read-backs"
+    },
+    {
+      "check": "outcome in ('ORDER_PLACED',)",
+      "passed": false,
+      "detail": "outcome CALLBACK_SCHEDULED"
+    }
+  ],
+  "outcome": "CALLBACK_SCHEDULED",
+  "order": {},
+  "tasks": [
+    "CALLBACK"
+  ],
+  "turns": 2,
+  "seconds": 4.1,
+  "llm_requests": 1,
+  "llm_failed_attempts": 4,
+  "llm_errors": [
+    "HTTP 429 {\n  \"error\": {\n    \"code\": 429,",
+    "quota_wait_too_long"
+  ],
+  "avg_turn_latency_s": 2.03,
+  "max_turn_latency_s": 2.4,
+  "avg_model_latency_s": 1.2,
+  "input_tokens": 4069,
+  "output_tokens": 28,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "Namaste sir, main Marico se AI assistant Meera bol rahi hoon. Kya meri baat Modern Kirana Store se ho rahi hai?",
+      "tools": []
+    },
+    {
+      "retailer": "Haan ji, main hi bol raha hoon.",
+      "agent": "Maaf kijiye ji, line saaf nahi hai. Main thodi der mein dobara call karti hoon.",
+      "tools": []
+    }
+  ],
+  "repeat": 0
+}

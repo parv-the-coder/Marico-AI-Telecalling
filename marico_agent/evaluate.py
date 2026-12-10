@@ -4,10 +4,12 @@
     .venv/bin/python -m marico_agent.evaluate --only CS04,CS07   # a subset
     .venv/bin/python -m marico_agent.evaluate --repeat 3         # reliability
     .venv/bin/python -m marico_agent.evaluate --rerun-failed     # last run's failures
+    .venv/bin/python -m marico_agent.evaluate --combine          # report: latest result per scenario
 
 Each scenario runs on a fresh copy of the database. Results go to
 reports/runs/<timestamp>/ (one JSON per scenario, with the transcript) and a
-summary to reports/scenario_report.md.
+summary to reports/scenario_report.md. After partial reruns, --combine rewrites that
+report from the latest scored result of every scenario across all runs.
 """
 from __future__ import annotations
 
@@ -177,12 +179,68 @@ def write_report(results: list[dict], run_dir: Path) -> Path:
     return path
 
 
+def combine_report() -> Path:
+    """Latest scored result per scenario across reports/runs/*, in scenario order.
+
+    A run cut short by the API (status ERROR) was never scored, so it does not replace an
+    earlier PASS or FAIL; such runs are listed separately so nothing is hidden.
+    """
+    latest: dict[str, tuple[str, dict]] = {}
+    history: dict[str, list[str]] = {}
+    unscored: list[str] = []
+    for run_dir in sorted(p for p in (REPORTS / "runs").iterdir() if p.is_dir() and p.name[:1].isdigit()):
+        for f in sorted(run_dir.glob("*-*.json")):
+            r = json.loads(f.read_text())
+            if "status" not in r:
+                continue
+            history.setdefault(r["id"], []).append(r["status"])
+            if r["status"] == "ERROR":
+                unscored.append(f"{r['id']} in {run_dir.name}")
+            else:
+                latest[r["id"]] = (run_dir.name, r)
+    rows = [(sc, *latest[sc.id]) for sc in SCENARIOS if sc.id in latest]
+    passed = sum(r["status"] == "PASS" for _, _, r in rows)
+    lines = [
+        "# Scenario test report", "",
+        f"Latest scored result of each scenario across all runs in `reports/runs/`, against the real model "
+        f"(gemini-3.5-flash-lite, free tier). Built with `python -m marico_agent.evaluate --combine`.", "",
+        f"**{passed} / {len(SCENARIOS)} passed** on their latest scored run"
+        + (f" · {len(SCENARIOS) - len(rows)} never scored" if len(rows) < len(SCENARIOS) else ""), "",
+        "| ID | Scenario | Lang | Result | Outcome | Checks | Turns | Run | All runs |",
+        "|---|---|---|---|---|---|---|---|---|",
+    ]
+    for sc, run, r in rows:
+        ok = sum(c["passed"] for c in r["checks"])
+        lines.append(f"| {r['id']} | {r['name']} | {r['language']} | **{r['status']}** | {r['outcome']} | "
+                     f"{ok}/{len(r['checks'])} | {r['turns']} | [{run}](runs/{run}/{r['id']}-{r.get('repeat', 0)}.json) | "
+                     f"{' '.join(history[r['id']])} |")
+    lines += ["", "Every run's full results and transcripts are in `reports/runs/<run>/`. "
+              "Earlier failures in the *All runs* column were fixed in code and re-run; "
+              "the reasons are in each run's `summary.md`."]
+    if unscored:
+        lines += ["", "Runs cut short by the free-tier API quota (not scored): " + ", ".join(unscored) + "."]
+    bad = [(run, r) for _, run, r in rows if r["status"] != "PASS"]
+    if bad:
+        lines += ["", "## Not passing on the latest run", ""]
+        for run, r in bad:
+            lines.append(f"### {r['id']} {r['name']} ({r['status']}, run {run})")
+            lines += [f"- ✗ {c['check']}: {c['detail']}" for c in r["checks"] if not c["passed"]]
+            lines.append("")
+    path = REPORTS / "scenario_report.md"
+    path.write_text("\n".join(lines) + "\n")
+    return path
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", help="comma-separated scenario IDs")
     ap.add_argument("--repeat", type=int, default=1)
     ap.add_argument("--rerun-failed", action="store_true")
+    ap.add_argument("--combine", action="store_true", help="rewrite the report from all runs, no calls")
     a = ap.parse_args()
+    if a.combine:
+        print(f"report: {combine_report()}")
+        return
 
     if a.only:
         chosen = [BY_ID[i.strip().upper()] for i in a.only.split(",")]

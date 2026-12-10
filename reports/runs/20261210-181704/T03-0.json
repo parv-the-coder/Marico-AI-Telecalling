@@ -1,0 +1,89 @@
+{
+  "id": "T03",
+  "name": "Tamil out-of-stock",
+  "tests": "inventory, Tamil",
+  "retailer_id": "R011",
+  "language": "Tamil",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "P005 not in order",
+      "passed": true,
+      "detail": "got {}"
+    },
+    {
+      "check": "checked stock and told retailer",
+      "passed": true,
+      "detail": "tool=True, said=True"
+    }
+  ],
+  "outcome": "DROPPED",
+  "order": {},
+  "tasks": [],
+  "turns": 9,
+  "seconds": 58.1,
+  "llm_requests": 13,
+  "llm_failed_attempts": 0,
+  "llm_errors": [],
+  "avg_turn_latency_s": 6.45,
+  "max_turn_latency_s": 42.27,
+  "avg_model_latency_s": 0.99,
+  "input_tokens": 59507,
+  "output_tokens": 464,
+  "transcript": [
+    {
+      "retailer": null,
+      "agent": "வணக்கம், நான் மேரிகோவின் AI விற்பனை உதவியாளர். கணேஷ் டிரேடர்ஸ் பேசுறீங்களா?",
+      "tools": [
+        "verify_identity({\"confirmed\": true}) -> ok"
+      ]
+    },
+    {
+      "retailer": "ஆமா, நான் தான் பேசுறேன்.",
+      "agent": "இந்த ஆர்டர் பற்றிப் பேச இது சரியான நேரமா, இல்ல கொஞ்ச நேரம் கழிச்சு கூப்பிடவா?",
+      "tools": []
+    },
+    {
+      "retailer": "சரி, சொல்லுங்க.",
+      "agent": "கடைல ஸ்டாக் எப்படி இருக்கு சார்? போன தடவை பாராசூட் அட்வான்ஸ்டு ஜாஸ்மின் 200 ml எடுத்தீங்க, இந்த தடவை ஒரு 8 பீஸ் வைக்கலாமா?",
+      "tools": []
+    },
+    {
+      "retailer": "Parachute Aloe Vera 200 ml 10 அனுப்புங்க.",
+      "agent": "பாராசூட் அட்வான்ஸ்டு அலோ வேரா 200 ml இப்போ ஸ்டாக் இல்ல சார். பாராசூட் அட்வான்ஸ்டு ஜாஸ்மின் 200 ml பாப்போம், போன தடவை 17 எடுத்தீங்க, இந்த தடவை ஒரு 8 பீஸ் வைக்கலாமா?",
+      "tools": [
+        "find_product({\"pack_size\": \"200 ml\", \"query\": \"Parachute Aloe Vera\"}) -> ok"
+      ]
+    },
+    {
+      "retailer": "சரி, அது வேண்டாம்.",
+      "agent": "சரிங்க. அப்புறம், Saffola Masala Oats 40 g போன தடவை 21 எடுத்தீங்க, இந்த தடவை ஒரு 7 பீஸ் வைக்கலாமா?",
+      "tools": []
+    },
+    {
+      "retailer": "இல்ல, அவ்வளவு தான்.",
+      "agent": "சரி, இதோட நிறுத்திக்கலாமா? இல்ல வேற ஏதாவது வேணுமா?",
+      "tools": []
+    },
+    {
+      "retailer": "வேற எதுவும் வேண்டாம்.",
+      "agent": "ஸாஃபோலா பீனட் பட்டர் 340 g ஒண்ணு வச்சுக்கலாமா சார்? நம்ம கடையில வாங்குறவங்க ரொம்ப விரும்பி வாங்குறாங்க, ஒரு 5 பீஸ் டிரையல் மாதிரி வச்சுப் பாருங்களேன்.",
+      "tools": []
+    },
+    {
+      "retailer": "சரி.",
+      "agent": "ஸாஃபோலா பீனட் பட்டர் 5 பீஸ் சேர்த்துக்கலாமா சார்?",
+      "tools": [
+        "set_item({\"unit\": \"piece\", \"sku\": \"P020\", \"said\": \"சரி\", \"quantity\": 5, \"source\": \"cross_sell\", \"mode\": \"set\"}) -> quantity_not_stated"
+      ]
+    },
+    {
+      "retailer": "ஆமா, அதையே அனுப்புங்க.",
+      "agent": "ஸாஃபோலா பீனட் பட்டர் 5 பீஸ் சேர்த்துக்கலாமா சார்?",
+      "tools": [
+        "set_item({\"sku\": \"P020\", \"unit\": \"piece\", \"quantity\": 5, \"mode\": \"set\", \"said\": \"ஆமா, அதையே அனுப்புங்க.\", \"source\": \"cross_sell\"}) -> quantity_not_stated"
+      ]
+    }
+  ],
+  "repeat": 0
+}

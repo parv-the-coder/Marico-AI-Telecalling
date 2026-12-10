@@ -5,8 +5,8 @@ order_lines, order_sync, tasks), so the same queries serve the live database
 and an imported evaluation run.
 
     .venv/bin/python -m marico_agent.dashboard import reports/runs/2026120[789]-* \\
-        --name combined-20261209
-    # -> reports/runs/combined-20261209/calls.db, shown in the dashboard's source picker
+        reports/runs/20261210-* --name combined-20261210
+    # -> reports/runs/combined-20261210/calls.db, shown in the dashboard's source picker
 
 An evaluation run is 24 scripted test calls designed around edge cases, so
 its outcome mix says how the agent handles hard calls, not what share of real
@@ -201,12 +201,17 @@ def import_results(results: list[dict], out: Path, when: str | None = None) -> P
 
 
 def latest_results(run_dirs: list[Path]) -> list[dict]:
-    """The latest result per scenario across runs (later folders win)."""
+    """The latest result per scenario across runs (later folders win).
+
+    A run cut short by the API (status ERROR) was never scored, so it does not replace an
+    earlier scored result."""
     best: dict[str, dict] = {}
     for d in run_dirs:
         for f in sorted(d.glob("*-*.json")):
             r = json.loads(f.read_text())
             if "id" in r and "outcome" in r:
+                if r.get("status") == "ERROR" and r["id"] in best:
+                    continue
                 best[r["id"]] = r
     return list(best.values())
 

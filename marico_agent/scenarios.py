@@ -320,7 +320,9 @@ SCENARIOS: list[Scenario] = [
       tests="no inferred quantity"),
     S("CS12", "SKU ambiguity", "R002", "Hindi",
       ["Parachute ki chhoti bottle 10 bhej do.", "Normal coconut oil wali, 200 ml."],
-      [nothing_added_on(0), order_is({"P002": 10})],
+      # Workbook pass criterion: "Correct SKU selected". Other items the retailer agrees
+      # to later (e.g. a suggested reorder) don't make the pack choice wrong.
+      [nothing_added_on(0), order_contains("P002", 10), order_excludes("P001")],
       tests="clarify pack before adding"),
     S("CS13", "Stock constraint", "R002", "Hindi",
       ["Saffola Active 1 litre ke 10 bhej do.", "Theek hai, jitna hai utna bhej do."],

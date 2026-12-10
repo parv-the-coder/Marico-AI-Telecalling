@@ -1,0 +1,96 @@
+{
+  "call_id": "CBD059C24",
+  "retailer_id": "R004",
+  "outcome": "WRONG_PERSON",
+  "order_id": null,
+  "languages": [
+    "Hindi"
+  ],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "Namaskar ji, main Marico se ek AI sales assistant hoon. Kya meri baat Anand Traders ke anand ji se ho rahi hai?",
+      "language": "Hindi"
+    },
+    {
+      "speaker": "retailer",
+      "text": "Nahi, ye Anand Traders nahi hai. Galat number hai."
+    },
+    {
+      "speaker": "agent",
+      "text": "Maaf kijiye ga, lagta hai mujhse galat number lag gaya. Dhanyawad.",
+      "language": "Hindi"
+    }
+  ],
+  "events": [
+    {
+      "t": "2026-12-10T18:21:05",
+      "event": "identity",
+      "confirmed": false
+    },
+    {
+      "t": "2026-12-10T18:21:05",
+      "event": "task",
+      "task_id": "T-97EFD4E9",
+      "task_type": "WRONG_CONTACT"
+    }
+  ],
+  "llm_usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.09,
+      "promptTokenCount": 4082,
+      "candidatesTokenCount": 28,
+      "totalTokenCount": 4110,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4082
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.1,
+      "promptTokenCount": 4126,
+      "candidatesTokenCount": 79,
+      "totalTokenCount": 4205,
+      "cachedContentTokenCount": 2006,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4126
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 2006
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "latency_s": 1.0,
+      "promptTokenCount": 4342,
+      "candidatesTokenCount": 23,
+      "totalTokenCount": 4365,
+      "cachedContentTokenCount": 1996,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4342
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1996
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  ]
+}

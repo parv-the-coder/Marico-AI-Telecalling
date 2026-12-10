@@ -161,12 +161,24 @@ class CallSession:
             available = self._available(sku)
             hint = (f" Numbers they actually said: {', '.join(f'{n:g}' for n in stated)}."
                     if stated else "")
+            message = (f"'{said}' does not state a quantity of {quantity:g}.{hint} "
+                       f"In stock: {available}. Use the number they said; do not "
+                       f"infer one. If unclear, ask for the exact number of "
+                       f"{p.selling_unit}s (you may suggest one; they must agree).")
+            if len(stated) == 1:
+                # One clear number (live runs 2026-12-09 and -10: the model misread stock 134
+                # as 13 and kept offering 13): say exactly what to do with it.
+                n, unit = stated[0], p.selling_unit
+                if n <= available:
+                    message = (f"The retailer asked for {n:g} {unit}s, not {quantity:g}. {available} "
+                               f"are in stock, so {n:g} can be supplied in full. Call set_item "
+                               f"again with quantity {n:g}. Do not tell them stock is short.")
+                else:
+                    message = (f"The retailer asked for {n:g} {unit}s, but only {available} are in "
+                               f"stock. Tell them so and ask if they want {available}; add it only "
+                               f"after they agree.")
             return {"ok": False, "error": "quantity_not_stated", "said": said,
-                    "stated_numbers": stated, "available_units": available,
-                    "message": (f"'{said}' does not state a quantity of {quantity:g}.{hint} "
-                                f"In stock: {available}. Use the number they said; do not "
-                                f"infer one. If unclear, ask for the exact number of "
-                                f"{p.selling_unit}s (you may suggest one; they must agree).")}
+                    "stated_numbers": stated, "available_units": available, "message": message}
         if (named := self._brands_named(recent[-2:])) and p.brand not in named \
                 and p.brand not in self._brands_named(self.agent_said[-1:]):
             # The retailer's own words name other brands, and this one was neither
